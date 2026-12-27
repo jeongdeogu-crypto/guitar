@@ -589,15 +589,15 @@ const pluckBuf=(ac,m)=>{if(cache[m])return cache[m];const sr=ac.sampleRate,f=440
   let q=0;for(let i=0;i<=N;i++){q=.5*q+.5*(Math.random()*2-1);d[i]=q}
   for(let i=N+2;i<len;i++){const a=d[i-N]*(1-fr)+d[i-N-1]*fr,c=d[i-N-1]*(1-fr)+(d[i-N-2]||0)*fr;d[i]=.9975*.5*(a+c)}
   let mx=0;for(const v of d)mx=Math.max(mx,Math.abs(v));for(let i=0;i<len;i++)d[i]/=mx;return cache[m]=b};
-const pluck=(ac,e,t,len,prev)=>{
+const pluck=(ac,e,t,len,prev)=>{const dst=(on&&out)||ac.destination;
   voice.forEach(g=>{g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,.008)});voice=[];
   e.n.forEach((n,ni)=>{const s=ac.createBufferSource(),g=ac.createGain(),m=midi(n);s.buffer=pluckBuf(ac,m);g.gain.setValueAtTime((/[hpt]/.test(e.tech)?.38:.6)*(bus?.78:1)/Math.sqrt(e.n.length),t);
     const r=s.playbackRate;r.setValueAtTime(1,t);
-    if(e.tech==='b'&&e.bi?.[ni]){r.setValueAtTime(1,t+len*.12);r.exponentialRampToValueAtTime(2**(2/12),t+len*.45)}
-    if(e.tech==='s'&&prev){r.setValueAtTime(2**((midi(prev.n[0])-m)/12),t);r.exponentialRampToValueAtTime(1,t+Math.min(.09,len*.4))}
+    if(e.tech==='b'&&e.bi?.[ni]){r.setValueAtTime(1,t+len*.1);r.exponentialRampToValueAtTime(2**(2/12),t+Math.min(len*.85,len*.1+Math.max(.1,len*.33)))}
+    if(e.tech==='s'&&prev){r.setValueAtTime(2**((midi(prev.n[0])-m)/12),t);r.exponentialRampToValueAtTime(1,t+Math.min(.13,len*.65))}
     if(e.tech==='v'){const o=ac.createOscillator(),w=ac.createGain();o.frequency.value=5.5;w.gain.setValueAtTime(0,t+.15);w.gain.linearRampToValueAtTime(.012,t+.4);o.connect(w).connect(r);o.start(t);o.stop(t+len+.1)}
-    s.connect(g).connect(ac.destination);s.start(t);s.stop(t+Math.min(len+.15,4));voice.push(g)})};
-const tock=(ac,t,one)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=one?1600:1000;g.gain.setValueAtTime(one?.3:.18,t);g.gain.exponentialRampToValueAtTime(.0001,t+.045);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.05)};
+    s.connect(g).connect(dst);s.start(t);s.stop(t+Math.min(len+.15,4));voice.push(g)})};
+const tock=(ac,t,one)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=one?1600:1000;g.gain.setValueAtTime(one?.3:.18,t);g.gain.exponentialRampToValueAtTime(.0001,t+.045);o.connect(g).connect((out||ac.destination));o.start(t);o.stop(t+.05)};
 let row=null;
 const light=(i,e)=>{document.querySelectorAll('#tabs .on,#neck .on').forEach(x=>x.classList.remove('on'));if(!e)return;const el=document.querySelector(`#tabs [data-i="${i}"]`),sv=el?.closest('svg');el?.classList.add('on');if(sv&&sv!==row&&$('tabs').children.length>3)sv.scrollIntoView({block:'center',behavior:'smooth'});row=sv;e.n.forEach(n=>document.querySelector(`#neck [data-k="${n.join('.')}"]`)?.classList.add('on'))};
 
@@ -618,7 +618,7 @@ const PROG=[
 const i_=[0,'m'],V_=[7,'M'],OWN={'태핑 폭주':[c(i_,[8,'M']),c([5,'m'],V_),c(i_)],'대형 스트링 스키핑':[c(i_,[8,'M']),c([5,'m'],V_),c(i_)],'다섯 줄 스윕 전환':[c(i_),c(V_,i_)],'디미니시드 스윕 오르기':[c(V_),c(V_,i_)],'디미니시드 달리기':[c(V_),c(i_)],'네오클래시컬 종합':[c(i_),c(V_,i_)],'태핑으로 코드 바꾸기':[c(i_,[8,'M']),c([10,'M'],i_)],'줄 건너뛰는 아르페지오':[c(i_),c([8,'M'],i_)],'메이저 스윕':[c([0,'M'])],'세 줄 스윕 코드 진행':[c(i_,[8,'M']),c([10,'M'],[7,'m']),c(i_)],'블루스 턴어라운드':[c(I7),c(V7)]};
 const DR={rock:['x.....x.x.......','....x.......x...','x.x.x.x.x.x.x.x.'],hard:['x.x...x.x.x...x.','....x.......x...','x.x.x.x.x.x.x.x.'],shuffle:['x.......x.......','....x.......x...','x.x.x.x.x.x.x.x.'],slow:['x.......x.x.....','....x.......x...','x.x.x.x.x.x.x.x.'],pop:['x.......x.x.....','....x.......x...','x.x.x.x.x.x.x.x.'],funk:['x..x......x..x..','....x..o.o..x...','xxxxxxxxxxxxxxxx'],swing:['x.......x.......','....o.......o...','x...x.x.x...x.x.']};
 const CP={rock:[[0,7],[8,7]],hard:[[0,1.6],[2,1.2],[4,1.2],[6,1.6],[8,1.6],[10,1.2],[12,1.2],[14,1.6]],shuffle:[[4,1.5],[12,1.5]],slow:[[0,7],[8,7]],pop:[[0,4],[4,3],[8,4],[12,3]],funk:[[2,.8],[5,.8],[8,.8],[11,.8],[14,.8]],swing:[[0,3],[6,1.5],[8,3],[14,1.5]]};
-let bus=null,noise=null,lap=0,jp=null;
+let out=null,bus=null,noise=null,lap=0,jp=null;
 const mkBus=ac=>{const g=ac.createGain(),k=ac.createDynamicsCompressor();g.gain.value=db.bvol*(cur.j?1:.6);g.connect(k).connect(ac.destination);if(!noise){noise=ac.createBuffer(1,ac.sampleRate*.4,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return g};
 const nz=(ac,t,type,f,v,len)=>{const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noise;b.type=type;b.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+len);s.connect(b).connect(g).connect(bus);s.start(t);s.stop(t+len+.02)};
 const osc=(ac,t,type,f0,f1,v,len)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+Math.min(.1,len));g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(bus);o.start(t);o.stop(t+len+.02)};
@@ -628,7 +628,7 @@ const bassN=x=>33+((db.key-9+x+36)%12),voice4=ch=>{const r=48+((db.key+ch[0])%12
 const warm=(ac,P)=>P.ch.flat().forEach(ch=>{voice4(ch).forEach(m=>pluckBuf(ac,m));const b=bassN(ch[0]);[0,...Q[ch[1]],9,12].forEach(i=>pluckBuf(ac,b+i));[b,b+7,b+12].forEach(m=>pluckBuf(ac,m+12))});
 const hit=(ac,at,u,P,bar,st)=>{
   const S=P.st,ch=chAt(P,bar,st),sw=/shuffle|slow|swing/.test(S)&&!P.straight,t=Math.max(at+(sw&&st%4===2?u*.667:0),ac.currentTime),D=DR[S],half=P.ch[bar%P.ch.length].length>1;
-  if(D[0][st]==='x'){osc(ac,t,'sine',150,46,S==='swing'?.4:.95,.22);osc(ac,t,'triangle',420,120,.25,.03)}
+  if(D[0][st]==='x'){osc(ac,t,'sine',95,48,S==='swing'?.4:.95,.22);nz(ac,t,'lowpass',900,.3,.02)}
   if(D[1][st]!=='.'){const v=D[1][st]==='o'?.12:.5;nz(ac,t,'highpass',1500,v,.15);osc(ac,t,'triangle',230,170,v*.7,.09)}
   if(D[2][st]==='x')nz(ac,t,'highpass',7500,(st%4===0?.2:.12),S==='swing'?.16:.05);
   const b=bassN(ch[0]),q=Q[ch[1]],bs=(i,l)=>{ks(ac,t,b+i,.75,l*u,900);ks(ac,t,b+i+12,.22,l*u,1600)};
@@ -667,13 +667,13 @@ $('call').onclick=()=>{db.call=!db.call;save();const o=on;stop();if(o)start();ct
 
 const start=()=>{
   if(cur.x==='r'||cur.x==='l')bpm=70;
-  const ac=app.audio(),token=++run_,notes=bars.flat(),P=band(),call=db.call&&!cur.x&&!cur.j,len=bars.length*16,total=len*(call?2:1);if(P){warm(ac,P);bus=mkBus(ac)}lap=0;on=true;ev=[];let t=0;notes.forEach((e,i)=>{ev.push({t,e,i});t+=e.d});for(let b=0;b<total;b+=4)ev.push({t:b,c:b%16===0});if(P)for(let b=0;b<total;b++)ev.push({t:b,s:1});if(call){ev.push({t:0,w:'릭'},{t:len,w:'내 차례! 즉흥으로 받아치세요'})}ev.sort((a,b)=>a.t-b.t);
+  const ac=app.audio(),token=++run_,notes=bars.flat(),P=band(),call=db.call&&!cur.x&&!cur.j,len=bars.length*16,total=len*(call?2:1);if(P){warm(ac,P);bus=mkBus(ac)}out=ac.createGain();out.connect(ac.destination);lap=0;on=true;ev=[];let t=0;notes.forEach((e,i)=>{ev.push({t,e,i});t+=e.d});for(let b=0;b<total;b+=4)ev.push({t:b,c:b%16===0});if(P)for(let b=0;b<total;b++)ev.push({t:b,s:1});if(call){ev.push({t:0,w:'릭'},{t:len,w:'내 차례! 즉흥으로 받아치세요'})}ev.sort((a,b)=>a.t-b.t);
   notes.forEach(e=>e.n.forEach(n=>pluckBuf(ac,midi(n))));
   const u=()=>15/bpm;let at=ac.currentTime+.1,last=0;for(let i=0;i<4;i++)tock(ac,at+i*4*u(),i===0);at+=16*u();ix=0;
-  timer=setInterval(()=>{while(at<ac.currentTime+.12){const x=ev[ix];
-      if(x.e){if(db.guide)pluck(ac,x.e,Math.max(at,ac.currentTime),x.e.d*u(),notes[x.i-1]);setTimeout(()=>{if(run_===token)light(x.i,x.e)},Math.max(0,(at-ac.currentTime)*1000))}else if(x.s){const bar=lap*(total/16)+Math.floor(x.t/16),st=x.t%16;hit(ac,at,u(),P,bar,st);if(cur.j&&st%8===0)setTimeout(()=>{if(run_===token)mark(bar,st)},Math.max(0,(at-ac.currentTime)*1000))}else if(x.w){setTimeout(()=>{if(run_===token){$('turn').textContent=x.w;$('lplay').textContent=x.t?'내 차례!':'정지';if(x.t)light()}},Math.max(0,(at-ac.currentTime)*1000))}else if(db.click)tock(ac,Math.max(at,ac.currentTime),x.c);
+  timer=setInterval(()=>{while(at<ac.currentTime+.4){const x=ev[ix],late=at<ac.currentTime-.02;
+      if(x.e){if(db.guide&&!late)pluck(ac,x.e,Math.max(at,ac.currentTime),x.e.d*u(),notes[x.i-1]);setTimeout(()=>{if(run_===token)light(x.i,x.e)},Math.max(0,(at-ac.currentTime)*1000))}else if(x.s){const bar=lap*(total/16)+Math.floor(x.t/16),st=x.t%16;if(!late)hit(ac,at,u(),P,bar,st);if(cur.j&&st%8===0)setTimeout(()=>{if(run_===token)mark(bar,st)},Math.max(0,(at-ac.currentTime)*1000))}else if(x.w){setTimeout(()=>{if(run_===token){$('turn').textContent=x.w;$('lplay').textContent=x.t?'내 차례!':'정지';if(x.t)light()}},Math.max(0,(at-ac.currentTime)*1000))}else if(db.click&&!late)tock(ac,Math.max(at,ac.currentTime),x.c);
       ix++;if(ix===ev.length){at+=(total-x.t)*u();ix=0;lap++;if((cur.x==='r'||cur.x==='l')&&bpm<240){bpm+=5;ctl()}}else at+=(ev[ix].t-x.t)*u()}},25);ctl()};
-const stop=()=>{run_++;if(bus){const b=bus;b.gain.setTargetAtTime(0,b.context.currentTime,.02);setTimeout(()=>b.disconnect(),300);bus=null}clearInterval(timer);on=false;voice.forEach(g=>g.gain.setTargetAtTime(0,0,.02));voice=[];light();if(cur)ctl()};
+const stop=()=>{run_++;if(out){const b=out;b.gain.setTargetAtTime(0,b.context.currentTime,.015);setTimeout(()=>b.disconnect(),300);out=null}if(bus){const b=bus;b.gain.setTargetAtTime(0,b.context.currentTime,.02);setTimeout(()=>b.disconnect(),300);bus=null}clearInterval(timer);on=false;voice.forEach(g=>g.gain.setTargetAtTime(0,0,.02));voice=[];light();if(cur)ctl()};
 $('lplay').onclick=()=>on?stop():start();
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&on)stop()});
 
