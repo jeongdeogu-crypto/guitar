@@ -98,6 +98,11 @@ header>div::before{inset:0 -100vw}h1{padding-top:14px;font-size:clamp(38px,13.2v
 #chords{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}#chords div{display:flex;gap:4px}#chords span{flex:1;background:var(--soft);border-radius:3px;min-height:52px;display:grid;place-items:center;font-weight:700;font-size:15px;overflow:hidden}#chords div:has(span+span) span{font-size:13px}#chords .on{background:var(--red);color:#fff}
 #jneck svg{display:block;width:100%;height:auto}#jneck .d{opacity:.38}#jneck .d.ct{opacity:1}#jneck .d.ct circle{stroke:var(--ink);stroke-width:2}
 body.learn:has(#jam:not([hidden])) .hero,body.learn:has(#jam:not([hidden])) h1{display:none}
+#secs2{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;background:var(--bg);padding:12px 0;margin-bottom:4px}#secs2 button{padding:0}
+#licks,#jlicks,#jams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#licks .it,#jlicks .it,#jams .it{margin:0;flex-direction:column;align-items:flex-start;gap:8px;padding:10px 12px}#licks .it b,#jlicks .it b,#jams .it b{font-size:15px;line-height:1.3}#licks .note,#jlicks .note{grid-column:1/-1}#licks .st i,#jlicks .st i{width:11px;height:11px}
+#licks .it>span:first-child,#jlicks .it>span:first-child{width:100%}#lv{margin-top:4px}
+body.learn .hero{height:120px;object-position:50% 45%}body.learn h1,body.learn:not(.today) .hero{display:none}
+.top{margin:16px 0 0;display:flex;gap:8px}.top button:first-child{margin-right:auto}
 </style>
 </head>
 <body>
@@ -149,19 +154,30 @@ body.learn:has(#jam:not([hidden])) .hero,body.learn:has(#jam:not([hidden])) h1{d
 </main>
 <main id="vlearn">
 <div id="lhome">
-<details class="how" id="how2"><summary>사용법 보기</summary><ol><li><b>하나 고르기</b>뭘 할지 모르겠으면 “오늘의 연습”부터 하면 돼요.</li><li><b>듣고 따라 치기</b>“재생”을 누르면 지금 칠 음에 불이 들어와요. 숫자는 프렛, 맨 윗줄이 1번 줄(가장 얇은 줄)이에요.</li><li><b>잘 되면 “쳤어요”</b>다음 속도로 올라가요. 동그라미 3개가 다 차면 완료예요.</li></ol></details>
-
+<div id="secs2" role="group" aria-label="연습 종류"><button data-sec="today">오늘</button><button data-sec="lick">릭</button><button data-sec="scale">스케일</button><button data-sec="jam">반주</button><button data-sec="train">훈련</button></div>
+<section data-p="today">
 <div class="stat"><div><b id="k1"></b><span class="note">연속 연습일</span></div><div><b id="k2"></b><span class="note">익힌 릭</span></div><div><b id="k3"></b><span class="note">익힌 스케일 포지션</span></div></div>
 <h2>오늘의 연습</h2><div id="today"></div>
-<h2>속주 훈련</h2><p class="note" id="spnote"></p><div id="speed"></div>
-<h2>즉흥연주 반주</h2><div id="jams"></div>
-<h2>릭</h2>
+<details class="how" id="how2"><summary>사용법 보기</summary><ol><li><b>하나 고르기</b>뭘 할지 모르겠으면 “오늘의 연습”부터 하면 돼요.</li><li><b>듣고 따라 치기</b>“재생”을 누르면 지금 칠 음에 불이 들어와요. 숫자는 프렛, 맨 윗줄이 1번 줄(가장 얇은 줄)이에요.</li><li><b>잘 되면 “쳤어요”</b>다음 속도로 올라가요. 동그라미 3개가 다 차면 완료예요.</li></ol></details>
+
+</section>
+<section data-p="lick">
+
 <div class="row" id="lv" style="margin-bottom:10px"></div><div class="row" id="tags" style="flex-wrap:nowrap;overflow-x:auto;margin-bottom:10px"></div><div id="licks"></div>
-<h2>스케일</h2><div id="scales"></div>
+</section>
+<section data-p="scale">
+<div id="scales"></div>
+</section>
+<section data-p="jam">
+<div id="jams"></div>
+</section>
+<section data-p="train">
+<h2>속주 훈련</h2><p class="note" id="spnote"></p><div id="speed"></div>
 <h2>지판 음 외우기</h2><button class="it" id="goquiz"><span><b>음 이름 퀴즈</b><small id="qbest"></small></span></button>
+</section>
 </div>
 <div id="lesson" hidden>
-<p style="margin:16px 0 0"><button class="tohome">목록으로</button></p>
+<div class="top"><button class="tohome">목록으로</button><button id="prev">이전</button><button id="next">다음</button></div>
 <h2 id="lt" style="font-size:24px;margin-top:16px"></h2><p id="ld" style="margin:0 0 12px"></p>
 <div class="row"><label for="key" class="ky">키</label><select id="key" class="ky"></select><label for="posi" class="ps">포지션</label><select id="posi" class="ps"></select><select id="pat" class="ps" aria-label="연습 패턴"><option value="0">순서대로</option><option value="1">세 음씩</option><option value="2">네 음씩</option><option value="3">한 음 건너</option></select><button id="full" class="ps" aria-pressed="false">전체 지판</button></div>
 <div id="tabs" style="margin-top:14px"></div><p class="note" id="leg">H 해머온 · P 풀오프 · S 슬라이드 · T 태핑 · ↑ 한 음 벤딩 · ~ 비브라토</p>
@@ -477,7 +493,7 @@ hm:['하모닉 마이너',[0,2,3,5,7,8,11],'7도를 올린 단음계. 클래식�
 {
 for(const k in SCALES){SCALES[k][4]=SCALES[k][3];SCALES[k][5]=Math.round(SCALES[k][3]*1.8/5)*5;SCALES[k][3]=Math.round(SCALES[k][3]*1.1/5)*5}
 const $=i=>document.getElementById(i),K='guitar-learn-v1',OPEN=[0,64,59,55,50,45,40],NOTE=['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'],DEG=['R','♭2','2','♭3','3','4','♭5','5','♭6','6','♭7','7'];
-let db={st:{},days:[],today:null,lv:1,back:false,call:false,bvol:.6,pat:2,tag:'전체',key:9,guide:true,click:true,best:0,sp:{r:0,l:0,b:0,len:0}};
+let db={st:{},days:[],today:null,lv:1,back:false,call:false,bvol:.6,pat:2,sec:'today',tag:'전체',key:9,guide:true,click:true,best:0,sp:{r:0,l:0,b:0,len:0}};
 try{db={...db,...JSON.parse(localStorage.getItem(K)||'{}')}}catch{}
 if(!(db.v>=2)){const sb=(t,i)=>Math.round(t*[.6,.8,1][i]/5)*5;for(const id in db.st){const l=LICKS.find(x=>x.id===id),s=l?null:SCALES[id.slice(2).split(':')[0]],o=l?l.old:s?.[4],n=l?l.bpm:s?.[5];if(!o||!db.st[id])continue;const got=sb(o,db.st[id]-1);db.st[id]=[0,1,2].filter(i=>sb(n,i)<=got).length}db.v=2;db.today=null}
 if(db.v<3){const sb=(t,i)=>Math.round(t*[.6,.8,1][i]/5)*5;for(const id in db.st)if(id[0]==='s'&&db.st[id]){const s=SCALES[id.slice(2).split(':')[0]],got=sb(s[5],db.st[id]-1)/2;db.st[id]=[0,1,2].filter(i=>sb(s[3],i)<=got).length}db.v=3;db.today=null}
@@ -520,14 +536,16 @@ const neckSvg=(notes,lo,hi,label,root,w=360)=>{
 const dots=n=>'<span class="st" role="img" aria-label="3단계 중 '+n+'단계 완료">'+[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')+'</span>';
 
 // 목록
-const info=id=>{if(id[0]==='x'){const x=id[2],s=db.sp;return{t:spd(x).name,s:x==='b'?(s.b?'지금 '+s.b+' BPM · '+[5,9,17][s.len]+'음':'양손 속도를 재면 시작할 수 있어요'):s[x]?'내 한계 '+s[x]+' BPM':'아직 안 쟀어요'}}if(id[0]==='l'){const l=LICKS.find(x=>x.id===id);return l&&{t:l.name,s:l.tag+' · '+SCALES[l.sc][0]+' · 목표 '+l.bpm+' BPM'}}const[k,p]=id.slice(2).split(':');return{t:SCALES[k][0]+' '+(+p+1)+'번 포지션',s:'스케일 · 목표 '+SCALES[k][3]+' BPM'}};
+const info=id=>{if(id[0]==='x'){const x=id[2],s=db.sp;return{t:spd(x).name,s:x==='b'?(s.b?'지금 '+s.b+' BPM · '+[5,9,17][s.len]+'음':'양손 속도를 재면 시작할 수 있어요'):s[x]?'내 한계 '+s[x]+' BPM':'아직 안 쟀어요'}}if(id[0]==='l'){const l=LICKS.find(x=>x.id===id);return l&&{t:l.name,s:l.tag+' · '+l.bpm+' BPM'}}const[k,p]=id.slice(2).split(':');return{t:SCALES[k][0]+' '+(+p+1)+'번 포지션',s:'스케일 · 목표 '+SCALES[k][3]+' BPM'}};
 const item=(id)=>{const x=info(id);return `<button class="it" data-id="${id}"><span><b>${x.t}</b><small>${x.s}</small></span>${dots(db.st[id]||0)}</button>`};
 const allPos=Object.keys(SCALES).flatMap(k=>Array.from({length:npos(k)},(_,p)=>'s-'+k+':'+p));
 if(!db.days.length)$('how2').open=true;
 const pick=()=>{if(db.today?.d===day())return db.today.ids;
   const un=a=>a.filter(i=>(db.st[i]||0)<3),l=LICKS.map(x=>x.id),fin=[...l,...allPos].filter(i=>db.st[i]===3),ids=[un(allPos)[0],...un(LICKS.filter(x=>x.lv>=db.lv).map(x=>x.id)).slice(0,2)];
   if(fin.length)ids.push(fin[new Date().getDate()%fin.length]);db.today={d:day(),ids:ids.filter(Boolean)};save();return db.today.ids};
+const where={};let fromJ=null;
 const home=()=>{
+  document.body.classList.toggle('today',db.sec==='today');document.querySelectorAll('[data-p]').forEach(e=>e.hidden=e.dataset.p!==db.sec);document.querySelectorAll('[data-sec]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.sec===db.sec));
   stop();cur=null;for(const i of['lesson','quiz','lbar','jam'])$(i).hidden=true;$('lhome').hidden=false;
   let n=0,o=db.days.includes(day())?0:1;while(db.days.includes(day(o+n)))n++;
   $('k1').textContent=n+'일';$('k2').textContent=LICKS.filter(l=>db.st[l.id]===3).length+'/'+LICKS.length;$('k3').textContent=allPos.filter(i=>db.st[i]===3).length+'/'+allPos.length;
@@ -539,7 +557,7 @@ const home=()=>{
   $('licks').innerHTML=LICKS.filter(l=>l.lv===db.lv&&(db.tag==='전체'||l.tag===db.tag)).map(l=>item(l.id)).join('')||'<p class="note">이 단계에는 아직 없어요. 다른 단계를 골라보세요.</p>';
   $('scales').innerHTML=Object.keys(SCALES).map(k=>{const N=npos(k),ids=allPos.filter(i=>i.startsWith('s-'+k+':')),d=ids.filter(i=>db.st[i]===3).length,go=ids.find(i=>(db.st[i]||0)<3)||ids[0];return `<button class="it" data-id="${go}"><span><b>${SCALES[k][0]}</b><small>${SCALES[k][2]}</small></span><small>${d}/${N}</small></button>`}).join('');
   $('qbest').textContent='최고 연속 정답 '+db.best+'개'};
-$('lhome').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tag){db.tag=b.dataset.tag;const x=$('tags').scrollLeft;save();home();$('tags').scrollLeft=x}else if(b.dataset.lv){db.lv=+b.dataset.lv;save();home()}else if(b.dataset.id)openL(b.dataset.id)};
+$('lhome').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.sec){db.sec=b.dataset.sec;save();home();scrollTo(0,0)}else if(b.dataset.tag){db.tag=b.dataset.tag;const x=$('tags').scrollLeft;save();home();$('tags').scrollLeft=x}else if(b.dataset.lv){db.lv=+b.dataset.lv;save();home()}else if(b.dataset.id){where[db.sec]=scrollY;fromJ=null;openL(b.dataset.id)}};
 
 // 레슨
 let cur=null,bars=[],bpm=80,full=false;
@@ -561,7 +579,7 @@ const ctl=()=>{
   if(!on)$('turn').textContent='“릭 다음 내 차례”를 켜면 릭이 끝난 뒤 같은 길이만큼 비워줘요. 그동안 즉흥으로 받아치세요.';
   if(cur.j){$('jbpm').textContent=bpm+' BPM';$('lplay').textContent=on?'정지':'반주 재생';$('lclick').setAttribute('aria-pressed',db.click);return}
   const m=cur.x==='r'||cur.x==='l';$('sh').textContent=m?'지금 속도':cur.x?'몰아치기 길이':'속도 단계';$('stage').hidden=m;$('t0').hidden=$('t1').hidden=m;$('done').textContent=m?'막혔어요':cur.x?'됐어요':'쳤어요';
-  $('lnote').textContent=m?'70 BPM부터 시작해요. 박자를 놓치거나 소리가 뭉개지는 순간 아래 “막혔어요”를 누르세요.':cur.x?'3번 연속 깔끔하면 “됐어요”를 누르세요. 음 수가 늘고, 17음까지 되면 5 BPM 올라가요.':'이 단계 속도로 3번 연속 깔끔하게 치면 아래 “쳤어요”를 누르세요.';
+  $('prev').hidden=$('next').hidden=!!cur.x;$('lnote').textContent=m?'70 BPM부터 시작해요. 박자를 놓치거나 소리가 뭉개지는 순간 아래 “막혔어요”를 누르세요.':cur.x?'3번 연속 깔끔하면 “됐어요”를 누르세요. 음 수가 늘고, 17음까지 되면 5 BPM 올라가요.':'이 단계 속도로 3번 연속 깔끔하게 치면 아래 “쳤어요”를 누르세요.';
   if(cur.x){$('ltempo').textContent=bpm+' BPM';$('stage').innerHTML=[5,9,17].map((t,i)=>`<button data-s="${i}" aria-pressed="${db.sp.len===i}">${t}음</button>`).join('');$('lplay').textContent=on?(m?bpm+' · 정지':'정지'):m?'재기 시작':'재생';$('guide').setAttribute('aria-pressed',db.guide);$('lclick').setAttribute('aria-pressed',db.click);return}
   const st=db.st[cur.id]||0;$('ltempo').textContent=bpm+' BPM';$('stage').innerHTML=['천천히','중간','목표'].map((t,i)=>`<button data-s="${i}" aria-pressed="${bpm===stageBpm(i)}">${t} ${stageBpm(i)}${i<st?' ✓':''}</button>`).join('');
   $('lplay').textContent=on?'정지':'재생';$('guide').setAttribute('aria-pressed',db.guide);$('lclick').setAttribute('aria-pressed',db.click)};
@@ -570,6 +588,8 @@ $('t0').onclick=()=>{bpm=Math.max(30,bpm-5);if(cur.x){db.sp.b=bpm;save()}ctl()};
 $('key').onchange=e=>{db.key=+e.target.value;save();stop();render()};
 $('pat').onchange=e=>{db.pat=+e.target.value;save();stop();render()};
 $('posi').onchange=e=>openL('s-'+cur.k+':'+e.target.value);
+const step=d=>{const a=cur.l?LICKS.filter(x=>x.lv===cur.l.lv&&(fromJ?jp.sc.includes(x.sc)&&!OWN[x.name]:db.tag==='전체'||x.tag===db.tag)).map(x=>x.id):allPos;const i=a.indexOf(cur.id);openL(i<0?cur.id:a[(i+d+a.length)%a.length])};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 $('full').onclick=()=>{full=!full;render()};
 $('guide').onclick=()=>{db.guide=!db.guide;save();ctl()};$('lclick').onclick=()=>{db.click=!db.click;save();ctl()};
 const doneX=()=>{const x=cur.x,s=db.sp,old={...s},had=db.days.includes(day());
@@ -581,7 +601,7 @@ const doneX=()=>{const x=cur.x,s=db.sp,old={...s},had=db.days.includes(day());
 $('done').onclick=()=>{if(cur.x)return doneX();let i=[2,1,0].find(i=>bpm>=stageBpm(i));if(i===undefined){app.toast('첫 단계는 '+stageBpm(0)+' BPM부터예요',()=>{});return}
   const id=cur.id,old=db.st[id]||0,had=db.days.includes(day()),ob=bpm;db.st[id]=Math.max(old,i+1);if(!had)db.days.push(day());save();
   if(i<2)bpm=stageBpm(i+1);ctl();app.toast(i<2?'좋아요, 다음은 '+bpm+' BPM':'목표 속도 완료!',()=>{db.st[id]=old;if(!had)db.days=db.days.filter(d=>d!==day());save();if(cur?.id===id){bpm=ob;ctl()}else if(!$('lhome').hidden)home()})};
-document.querySelectorAll('.tohome').forEach(b=>b.onclick=()=>{home();scrollTo(0,0)});
+document.querySelectorAll('.tohome').forEach(b=>b.onclick=()=>{if(cur?.l&&fromJ){const j=fromJ;fromJ=null;openJ(j);return}home();scrollTo(0,where[db.sec]||0)});
 
 // 줄 튕기는 소리 (Karplus-Strong)
 const cache={};let on=false,timer,ev=[],ix=0,next=0,run_=0,voice=[];
@@ -661,7 +681,7 @@ $('jsc').onchange=e=>{jsc=e.target.value;jpos=0;jren()};$('jpos').onchange=e=>{j
 $('j0').onclick=()=>{bpm=Math.max(40,bpm-5);ctl()};$('j1').onclick=()=>{bpm=Math.min(240,bpm+5);ctl()};
 $('bvol').oninput=e=>{db.bvol=+e.target.value;if(bus)bus.gain.value=db.bvol;save()};
 $('jlv').onclick=e=>{const v=e.target.dataset.lv;if(v){db.lv=+v;save();jren()}};
-$('jlicks').onclick=e=>{const b=e.target.closest('[data-id]');if(b){const v=bpm;db.back=true;save();openL(b.dataset.id)}};
+$('jlicks').onclick=e=>{const b=e.target.closest('[data-id]');if(b){db.back=true;save();fromJ=jp.id;openL(b.dataset.id)}};
 $('back2').onclick=()=>{db.back=!db.back;save();const o=on;stop();if(o)start();ctl()};
 $('call').onclick=()=>{db.call=!db.call;save();const o=on;stop();if(o)start();ctl()};
 
