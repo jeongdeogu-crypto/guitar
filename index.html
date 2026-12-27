@@ -95,6 +95,9 @@ footer button[aria-pressed=true]{color:var(--on)!important}.n.on text,.d.root te
 #zone{background:#5d3f8c}#tap{background:var(--soft);border:2px solid var(--ink);color:var(--ink)}.how summary{color:var(--ink)}
 header form button{background:var(--ink)}.sec button,.it,.how{border:1px solid #392e48}
 header>div::before{inset:0 -100vw}h1{padding-top:14px;font-size:clamp(38px,13.2vw,84px);white-space:nowrap}
+#chords{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}#chords div{display:flex;gap:4px}#chords span{flex:1;background:var(--soft);border-radius:3px;min-height:52px;display:grid;place-items:center;font-weight:700;font-size:15px;overflow:hidden}#chords div:has(span+span) span{font-size:13px}#chords .on{background:var(--red);color:#fff}
+#jneck svg{display:block;width:100%;height:auto}#jneck .d{opacity:.38}#jneck .d.ct{opacity:1}#jneck .d.ct circle{stroke:var(--ink);stroke-width:2}
+body.learn:has(#jam:not([hidden])) .hero,body.learn:has(#jam:not([hidden])) h1{display:none}
 </style>
 </head>
 <body>
@@ -151,6 +154,7 @@ header>div::before{inset:0 -100vw}h1{padding-top:14px;font-size:clamp(38px,13.2v
 <div class="stat"><div><b id="k1"></b><span class="note">연속 연습일</span></div><div><b id="k2"></b><span class="note">익힌 릭</span></div><div><b id="k3"></b><span class="note">익힌 스케일 포지션</span></div></div>
 <h2>오늘의 연습</h2><div id="today"></div>
 <h2>속주 훈련</h2><p class="note" id="spnote"></p><div id="speed"></div>
+<h2>즉흥연주 반주</h2><div id="jams"></div>
 <h2>릭</h2>
 <div class="row" id="lv" style="margin-bottom:10px"></div><div class="row" id="tags" style="flex-wrap:nowrap;overflow-x:auto;margin-bottom:10px"></div><div id="licks"></div>
 <h2>스케일</h2><div id="scales"></div>
@@ -159,13 +163,25 @@ header>div::before{inset:0 -100vw}h1{padding-top:14px;font-size:clamp(38px,13.2v
 <div id="lesson" hidden>
 <p style="margin:16px 0 0"><button class="tohome">목록으로</button></p>
 <h2 id="lt" style="font-size:24px;margin-top:16px"></h2><p id="ld" style="margin:0 0 12px"></p>
-<div class="row"><label for="key" class="ky">키</label><select id="key" class="ky"></select><label for="posi" class="ps">포지션</label><select id="posi" class="ps"></select><button id="full" class="ps" aria-pressed="false">전체 지판</button></div>
+<div class="row"><label for="key" class="ky">키</label><select id="key" class="ky"></select><label for="posi" class="ps">포지션</label><select id="posi" class="ps"></select><select id="pat" class="ps" aria-label="연습 패턴"><option value="0">순서대로</option><option value="1">세 음씩</option><option value="2">네 음씩</option><option value="3">한 음 건너</option></select><button id="full" class="ps" aria-pressed="false">전체 지판</button></div>
 <div id="tabs" style="margin-top:14px"></div><p class="note" id="leg">H 해머온 · P 풀오프 · S 슬라이드 · T 태핑 · ↑ 한 음 벤딩 · ~ 비브라토</p>
 <div id="neck"></div>
+<div class="row bk"><button id="back2" class="grow" aria-pressed="false">반주 깔기</button><button id="call" class="grow" aria-pressed="false">릭 다음 내 차례</button></div><p class="note bk" id="turn">“릭 다음 내 차례”를 켜면 릭이 끝난 뒤 같은 길이만큼 비워줘요. 그동안 즉흥으로 받아치세요.</p>
 <h2 id="sh">속도 단계</h2>
 <div class="stage" id="stage"></div>
 <div class="row" style="margin-top:8px"><button id="t0">-5</button><span id="ltempo"></span><button id="t1">+5</button></div>
 <p class="note" id="lnote">이 단계 속도로 3번 연속 깔끔하게 치면 아래 “쳤어요”를 누르세요.</p>
+</div>
+<div id="jam" hidden>
+<p style="margin:16px 0 0"><button class="tohome">목록으로</button></p>
+<h2 id="jt" style="font-size:24px;margin-top:16px"></h2><p id="jd" style="margin:0 0 12px"></p>
+<div class="row"><label for="jkey">키</label><select id="jkey"></select><button id="j0">-5</button><b id="jbpm" style="min-width:76px;text-align:center"></b><button id="j1">+5</button></div>
+<div id="chords"></div>
+<h2>여기서 치면 돼요</h2>
+<div class="row"><select id="jsc" aria-label="스케일"></select><select id="jpos" aria-label="포지션"></select></div>
+<div id="jneck" style="margin-top:12px"></div><p class="note">진하게 켜진 음이 지금 코드의 구성음이에요. 코드가 바뀔 때 그 음에 도착하면 솔로가 잘 어울려요.</p>
+<div class="row"><label for="bvol">반주 음량</label><input class="grow" id="bvol" type="range" min="0" max="1" step="0.05"></div>
+<h2>이 반주에 쓸 릭</h2><p class="note">릭을 열면 이 반주가 같이 깔려요. 단계 버튼으로 난이도를 고르세요.</p><div class="row" id="jlv" style="margin-bottom:10px"></div><div id="jlicks"></div>
 </div>
 <div id="quiz" hidden>
 <p style="margin:16px 0 0"><button class="tohome">목록으로</button></p>
@@ -407,8 +423,48 @@ const LICKS=[
 ['펜타 네 음 내려오기',3,'mp',95,1,'네 음 내려오고 한 칸 아래에서 다시 시작해요. 같은 프렛은 손가락을 굴려서 옮기세요.','1.8 1.5 2.8 2.5 1.5 2.8 2.5 3.7 2.8 2.5 3.7 3.5 2.5 3.7 3.5 4.7|3.7 3.5 4.7 4.5 3.5 4.7 4.5 5.7 4.7v:8','속주'],
 ['트레몰로 멜로디',3,'mi',100,1,'한 음을 네 번씩 빠르게 피킹해요. 손목에 힘이 들어가면 바로 속도를 낮추세요.','1.5 1.5 1.5 1.5 1.7 1.7 1.7 1.7 1.8 1.8 1.8 1.8 1.7 1.7 1.7 1.7|1.5 1.5 1.5 1.5 2.8 2.8 2.8 2.8 1.5v:8','속주'],
 ['레가토 굴리기',3,'mi',85,1,'피킹은 두 번뿐이고 나머지는 왼손으로만 내요. 음 크기를 고르게 맞추세요.','1.5 1.7h 1.8h 1.7p 1.5p 1.7h 1.8h 1.7p 1.5p 2.8 2.6p 2.5p 2.6h 2.8h 1.5 1.7h|1.8b:8 1.5v:8','속주'],
-['슬라이드로 지판 달리기',3,'mi',80,1,'슬라이드 두 번으로 위쪽 포지션까지 올라가요. 눈은 도착할 프렛을 먼저 보세요.','4.5 4.7 3.5 3.7 3.9s 2.8 2.10 2.12s 1.10 1.12 1.13 1.12 1.10 2.13 2.12 2.10|3.9:4 2.10v:12','속주']
-].map((x,i)=>({id:'l'+i,name:x[0],lv:x[1],sc:x[2],bpm:x[3],dur:x[4]==='t'?4/3:x[4],desc:x[5],src:x[6],tag:x[7]||['록','록','록','록','록','펑크·컨트리','블루스','블루스','록','블루스','펑크·컨트리','블루스','속주','속주','속주','속주','속주','속주'][i],cr:!!x[8]}));
+['슬라이드로 지판 달리기',3,'mi',80,1,'슬라이드 두 번으로 위쪽 포지션까지 올라가요. 눈은 도착할 프렛을 먼저 보세요.','4.5 4.7 3.5 3.7 3.9s 2.8 2.10 2.12s 1.10 1.12 1.13 1.12 1.10 2.13 2.12 2.10|3.9:4 2.10v:12','속주'],
+["여섯 줄 왕복 질주", 4, "mi", 120, "s", "여섯 줄을 한 박에 여섯 음으로 올라갔다 내려와요. 줄을 옮길 때도 피킹 폭이 커지면 안 돼요.", "6.5 6.7 6.8 5.5 5.7 5.8 4.5 4.7 4.9 3.5 3.7 3.9 2.6 2.8 2.10 1.7 1.8 1.10 1.8 1.7 2.10 2.8 2.6 3.9|3.7 3.5 4.9 4.7 4.5 5.8 5.7 5.5 6.8 6.7 6.5 6.7 6.5v:8", "속주", 0],
+["네 음 묶음 전 줄 오르기", 4, "mi", 150, 1, "네 음 올라가고 한 음 위에서 다시 시작해요. 줄이 바뀌는 자리가 매번 달라져서 양손이 정확해야 해요.", "6.5 6.7 6.8 5.5 6.7 6.8 5.5 5.7 6.8 5.5 5.7 5.8 5.5 5.7 5.8 4.5|5.7 5.8 4.5 4.7 5.8 4.5 4.7 4.9 4.5 4.7 4.9 3.5 4.7 4.9 3.5 3.7|4.9 3.5 3.7 3.9 2.6 2.8 2.10 1.7 1.8v:8", "속주", 0],
+["한 줄로 치솟기", 4, "mi", 115, "s", "1번 줄 하나로 위 포지션까지 올라가요. 자리를 옮길 때 엄지가 먼저 움직여야 해요.", "1.5 1.8 1.7 1.5 1.7 1.8 1.7 1.10 1.8 1.7 1.8 1.10 1.8 1.12 1.10 1.8 1.10 1.12 1.10 1.13 1.12 1.10 1.12 1.13|1.12 1.15 1.13 1.12 1.13 1.15 1.10 1.13 1.12 1.10 1.12 1.13 1.12v:8", "속주", 0],
+["태핑 폭주", 4, "hm", 110, "s", "왼손 코드 모양이 두 박마다 바뀌어요. 오른손은 줄을 때리고 옆으로 뜯어야 다음 음이 살아요.", "1.12t 1.5p 1.8h 1.12t 1.5p 1.8h 1.12t 1.5p 1.8h 1.12t 1.5p 1.8h 1.13t 1.5p 1.8h 1.13t 1.5p 1.8h 1.13t 1.5p 1.8h 1.13t 1.5p 1.8h|1.13t 1.5p 1.10h 1.13t 1.5p 1.10h 1.13t 1.5p 1.10h 1.13t 1.5p 1.10h 1.12t 1.4p 1.7h 1.12t 1.4p 1.7h 1.12t 1.4p 1.7h 1.12t 1.4p 1.7h|1.5v:16", "속주", 0],
+["세 줄 태핑", 4, "mp", 115, "s", "태핑한 채로 줄을 옮겨 다녀요. 안 치는 줄은 왼손 검지와 오른손 손날로 막으세요.", "1.12t 1.5p 1.8h 1.12t 1.5p 1.8h 2.13t 2.5p 2.8h 2.13t 2.5p 2.8h 3.12t 3.5p 3.7h 3.12t 3.5p 3.7h 2.13t 2.5p 2.8h 2.13t 2.5p 2.8h|1.12t 1.5p 1.8h 1.12t 1.5p 1.8h 2.13t 2.5p 2.8h 2.13t 2.5p 2.8h 1.8b:4 1.5v:4", "속주", 0],
+["와이드 스트레치 레가토", 4, "mp", 125, "s", "펜타를 줄당 세 음으로 넓게 벌려요. 손이 당기면 키를 높여서 좁은 프렛부터 연습하세요.", "1.10 1.8p 1.5p 2.10 2.8p 2.5p 3.9 3.7p 3.5p 4.10 4.7p 4.5p 4.5 4.7h 4.10h 3.5 3.7h 3.9h 2.5 2.8h 2.10h 1.5 1.8h 1.10h|1.10 1.8p 1.5p 2.10 2.8p 2.5p 3.9 3.7p 3.5p 4.10 4.7p 4.5p 4.7v:8", "속주", 0],
+["다섯 줄 스윕 전환", 4, "hm", 100, "s", "Am와 E 모양을 쉬지 않고 오가요. 꼭대기의 해머온·풀오프 때 피킹 방향을 바꾸세요.", "5.12 5.15h 4.14 3.14 2.13 1.12 1.17h 1.12p 2.13 3.14 4.14 5.15 5.12 5.15h 4.14 3.14 2.13 1.12 1.17h 1.12p 2.13 3.14 4.14 5.15|5.11 5.14h 4.14 3.13 2.12 1.12 1.16h 1.12p 2.12 3.13 4.14 5.14 5.12v:8", "속주", 0],
+["디미니시드 스윕 오르기", 4, "hm", 105, "s", "같은 모양을 세 프렛씩 위로 옮겨요. 자리를 옮기는 순간에도 박자가 끊기지 않게 하세요.", "1.10 1.7p 2.9 3.10 2.9 1.7 1.13 1.10p 2.12 3.13 2.12 1.10 1.16 1.13p 2.15 3.16 2.15 1.13 1.13 1.10p 2.12 3.13 2.12 1.10|1.10 1.7p 2.9 3.10 2.9 1.7 1.16 1.13p 2.15 3.16 2.15 1.13 1.17v:8", "속주", 0],
+["대형 스트링 스키핑", 4, "hm", 135, 1, "2번 줄을 건너뛰는 넓은 아르페지오로 Am, F, Dm, E를 지나가요. 새끼손가락을 미리 벌려두세요.", "3.5 3.9h 1.5 1.8h 1.12h 1.8p 1.5p 3.9 3.5 3.10h 1.5 1.8h 1.13h 1.8p 1.5p 3.10|3.7 3.10h 1.5 1.10h 1.13h 1.10p 1.5p 3.10 3.4 3.9h 1.4 1.7h 1.12h 1.7p 1.4p 3.9|4.7v:16", "속주", 0],
+["하모닉 마이너 폭포", 4, "hm", 150, 1, "네 음씩 쏟아져 내려오는 네오클래시컬 패턴이에요. 간격이 넓은 2번 줄에서 자주 무너져요.", "1.10 1.8 1.7 2.10 1.8 1.7 2.10 2.9 1.7 2.10 2.9 2.6 2.10 2.9 2.6 3.9|2.9 2.6 3.9 3.7 2.6 3.9 3.7 3.5 3.9 3.7 3.5 4.9 3.7 3.5 4.9 4.7|3.5 4.9 4.7 4.6 5.8 5.7 5.5 6.8 4.7v:8", "속주", 0],
+["이코노미 네 줄 왕복", 4, "mi", 120, "s", "줄을 넘어갈 때마다 같은 방향으로 밀어서 피킹해요. 소리가 뭉치면 스윕처럼 흘려 친 거예요.", "4.5 4.7 4.9 3.5 3.7 3.9 2.6 2.8 2.10 1.7 1.8 1.10 1.8 1.7 2.10 2.8 2.6 3.9 3.7 3.5 4.9 4.7 4.5 4.7|4.5 4.7 4.9 3.5 3.7 3.9 2.6 2.8 2.10 1.7 1.8 1.10 1.10b:4 1.8v:4", "속주", 0],
+["펜타 여섯 음 폭주", 4, "mp", 120, "s", "여섯 음씩 끊어 내려온 뒤 바로 올라가서 벤딩으로 터뜨려요.", "1.8 1.5p 2.8 2.5p 3.7 3.5p 2.8 2.5p 3.7 3.5p 4.7 4.5p 3.7 3.5p 4.7 4.5p 5.7 5.5p 4.7 4.5p 5.7 5.5p 6.8 6.5p|6.5 6.8h 5.5 5.7h 4.5 4.7h 4.5 4.7h 3.5 3.7h 2.5 2.8h 1.8b:4 1.5v:4", "록", 0],
+["반음 레가토 질주", 4, "mi", 150, 1, "네 손가락을 다 써서 반음으로 달려요. 줄마다 첫 음만 피킹하세요.", "4.5 4.6h 4.7h 4.8h 3.5 3.6h 3.7h 3.8h 2.5 2.6h 2.7h 2.8h 1.5 1.6h 1.7h 1.8h|1.9 1.8p 1.7p 1.6p 2.9 2.8p 2.7p 2.6p 3.9 3.8p 3.7p 3.6p 4.7v:4", "속주", 1],
+["32분 트레몰로", 4, "mi", 100, 0.5, "한 음을 여덟 번씩 피킹해요. 팔 전체가 아니라 손목의 작은 떨림으로 쳐야 버틸 수 있어요.", "1.12 1.12 1.12 1.12 1.12 1.12 1.12 1.12 1.10 1.10 1.10 1.10 1.10 1.10 1.10 1.10 1.8 1.8 1.8 1.8 1.8 1.8 1.8 1.8 1.10 1.10 1.10 1.10 1.10 1.10 1.10 1.10|1.12 1.12 1.12 1.12 1.12 1.12 1.12 1.12 1.13 1.13 1.13 1.13 1.13 1.13 1.13 1.13 1.15 1.15 1.15 1.15 1.15 1.15 1.15 1.15 1.17v:4", "속주", 0],
+["네 줄 태핑 사다리", 4, "mp", 140, 1, "네 줄을 차례로 태핑하며 내려갔다 올라와요. 줄을 옮긴 첫 음부터 태핑이라 조준이 정확해야 해요.", "1.12t 1.8p 1.5p 1.8h 2.13t 2.8p 2.5p 2.8h 3.12t 3.7p 3.5p 3.7h 4.12t 4.7p 4.5p 4.7h|4.12t 4.7p 4.5p 4.7h 3.12t 3.7p 3.5p 3.7h 2.13t 2.8p 2.5p 2.8h 1.12v:4", "속주", 0],
+["줄 건너뛰는 펜타 폭주", 4, "mp", 115, "s", "한 줄 건너갔다가 가운데로 돌아오는 여섯 음이 계속 내려가요. 건너뛴 줄 소음을 막는 게 절반이에요.", "1.8 1.5p 3.7 3.5p 2.8 2.5p 2.8 2.5p 4.7 4.5p 3.7 3.5p 3.7 3.5p 5.7 5.5p 4.7 4.5p 4.7 4.5p 6.8 6.5p 5.7 5.5p|6.5 6.8h 4.5 4.7h 5.5 5.7h 5.5 5.7h 3.5 3.7h 4.5 4.7h 4.7v:8", "속주", 0],
+["네오클래시컬 종합", 4, "hm", 115, "s", "스케일 하강에서 디미니시드 스윕으로 바로 넘어가요. 피킹 방식이 바뀌는 지점을 따로 떼서 연습하세요.", "1.10 1.8 1.7 2.10 2.9 2.6 3.9 3.7 3.5 4.9 4.7 4.6 5.8 5.7 5.5 6.8 6.7 6.5 6.7 6.8 5.5 5.7 5.8 4.6|1.10 1.7p 2.9 3.10 2.9 1.7 1.13 1.10p 2.12 3.13 2.12 1.10 2.10v:8", "속주", 0],
+["하드록 솔로 한 판", 4, "mi", 120, "s", "벤딩, 펜타 속주, 태핑이 이어지는 네 마디 솔로예요. 한 마디씩 따로 완성한 다음 붙이세요.", "3.7b:2 2.5:1 1.5:1 3.7b:2 2.5:1 1.5:1 3.7b:2 2.5:1 1.5:1 3.7b:2 2.5:1 1.5:1|1.8 1.5p 2.8 2.5p 3.7 3.5p 2.8 2.5p 3.7 3.5p 4.7 4.5p 3.7 3.5p 4.7 4.5p 5.7 5.5p 4.7 4.5p 5.7 5.5p 6.8 6.5p|1.12t 1.5p 1.8h 1.12t 1.5p 1.8h 1.13t 1.5p 1.8h 1.13t 1.5p 1.8h 1.15t 1.5p 1.8h 1.15t 1.5p 1.8h 1.12t 1.5p 1.8h 1.12t 1.5p 1.8h|1.15b:8 1.12v:8", "록", 0],
+["블루스록 속주", 4, "bl", 150, 1, "블루노트를 끼워 여섯 줄을 훑고 올라와 벤딩으로 끝내요. 빠를수록 풀오프를 또렷하게 뜯으세요.", "2.8 2.5p 3.8 3.7p 3.5p 4.7 4.5p 5.7 5.6p 5.5p 6.8 6.5p 5.5 5.6h 5.7h 4.5|4.7 3.5 3.7h 3.8h 2.5 2.8h 1.5 1.8h 1.8b:4 1.5v:4", "블루스", 0],
+["퓨전 4도 질주", 4, "mp", 130, 1, "4도로 쌓은 음을 줄마다 하나씩 쳐요. 같은 프렛은 손가락을 굴려 음이 겹치지 않게 하세요.", "6.5 5.5 4.5 3.5 5.7 4.7 3.7 2.8 4.7 3.7 2.8 1.8 1.8 2.8 3.7 4.7|1.10 2.10 3.9 4.10 1.8 2.8 3.7 4.7 2.5 3.5 4.5 5.5 4.7v:4", "재즈", 0],
+["벤딩에서 속주로", 5, "mp", 130, 1, "벤딩으로 버티다가 바로 16분으로 쏟아져요. 벤딩을 내린 직후 첫 음이 늦지 않게 하세요.", "3.7b:4 2.5 1.5 2.8 2.5 3.7b:4 2.5 1.5 1.8 1.5p|2.8 2.5p 3.7 3.5p 2.8 2.5p 3.7 3.5p 4.7 3.5 4.7 4.5p 4.7v:4", "록", 0],
+["포지션 세 개 넘나들기", 5, "mp", 125, 1, "5프렛에서 15프렛까지 슬라이드 두 번으로 올라가요. 도착할 프렛을 미리 보세요.", "4.5 4.7h 3.5 3.7h 3.9s 2.8 2.10h 2.8p 3.9 2.8 1.8 1.10h 1.12s 1.10p 1.8p 2.10|1.12 1.15h 1.12p 2.15 2.13p 3.14 3.12p 4.14 3.12b:4 3.14v:4", "록", 0],
+["하드록 반복 릭 변형", 5, "mp", 140, 1, "둘째 마디는 세 음씩 묶여서 강세가 밀려요. 발박을 놓치지 마세요.", "3.7b 2.5 1.5 2.5 1.8 1.5p 2.8 2.5p 3.7b 2.5 1.5 2.5 1.8 1.5p 2.8 2.5p|1.8 1.5p 2.5 1.8 1.5p 2.5 1.8 1.5p 2.5 1.8 1.5p 2.5 2.8b:4", "록", 0],
+["건너뛰는 펜타", 5, "mp", 120, 1, "두 줄 떨어진 음을 번갈아 쳐요. 가운데 줄 소음을 막는 연습이기도 해요.", "4.7 2.10 4.5 2.8 3.7 1.10 3.5 1.8 4.7 2.10 3.7 1.10 3.5 1.8 3.7 2.8|4.7 2.5 4.5 2.8 3.5 1.5 3.7 1.8 2.8 1.5 3.7 2.5 4.7v:4", "록", 0],
+["블루스 더블타임", 5, "bl", 120, 1, "블루노트를 끼워 여섯 줄을 두 배 빠르게 훑어요.", "2.8 2.5p 3.8 3.7p 3.5p 4.7 3.5 3.7h 3.8h 3.7p 3.5p 4.7 4.5p 5.7 5.6p 5.5p|6.8 6.5p 5.5 5.6h 5.7h 4.5 4.7h 3.5 3.7b:4 2.5 1.5 3.7v:2", "블루스", 0],
+["장단 3도 속주", 5, "mx", 125, 1, "단3도에서 장3도로 넘어가는 해머온을 16분 속에 숨겨요.", "3.5 3.6h 2.5 2.8 2.5p 3.6 3.5p 4.7 4.5 4.7h 3.5 3.6h 4.7 4.5p 5.7 5.4|4.4 4.5 4.7 3.5 3.6h 2.5 2.7h 2.8h 1.5 2.8 2.7 2.5 3.6v:4", "블루스", 1],
+["블루스 벤딩 대화", 5, "bl", 90, 1, "긴 벤딩과 빠른 꾸밈이 번갈아 나와요. 박자를 정확히 지켜야 말하듯 들려요.", "3.7b:3 2.8 2.5:2 3.7 3.5p 4.7:4 3.5 3.7h 3.8h 3.7p|2.8b:3 1.5 1.8:2 1.5p 2.8 2.5 3.7 3.5p 4.7 4.7v:4", "블루스", 0],
+["컨트리 줄 넘기", 5, "Mp", 130, 1, "피크와 손가락을 같이 써서 줄을 건너뛰어요. 음을 짧게 끊을수록 컨트리답게 들려요.", "4.4 4.7 3.6 3.4p 4.7 3.4 2.5 3.6 3.4 3.6h 1.5 2.7 2.5p 3.6 3.4 4.7|5.7 4.4 4.7h 3.4 3.6h 2.5 2.7h 2.5p 3.6 3.4p 4.7 4.4p 4.7v:4", "펑크·컨트리", 0],
+["치킨 피킹 속주", 5, "mx", 120, 1, "더블스탑과 단음을 섞고 반음으로 올라와 끝내요. 더블스탑은 손가락으로 뜯으세요.", "3.5 3.6h 2.5+1.5 3.6 2.5+1.5 3.5 3.6h 4.7 2.8 2.7p 2.5p 3.6 3.5p 4.7 4.5 4.4|5.7 4.4 4.5 4.6 4.7 3.4 3.6 2.5 2.7+1.5:4 2.5+1.5:4", "펑크·컨트리", 1],
+["펑크 싱코페이션", 5, "do", 110, 1, "빈 16분에서도 오른손은 계속 흔들어요. 쉼표가 정확해야 그루브가 살아요.", "4.7 r 4.5 4.7 3.5 3.7h r 2.5 2.7h 2.5p 3.7 r 3.5 4.7 4.5 5.7|5.5 5.7h 4.4 4.5 r 4.7 3.5 3.7h 2.7 2.5p r 3.7 3.5p 4.7:3", "펑크·컨트리", 0],
+["네오소울 꾸밈음", 5, "do", 85, 1, "두 줄 해머온·풀오프와 단음이 섞여요. 작게 치면서도 또렷해야 해요.", "3.5+2.5 3.7+2.7h 1.5 2.7 3.7+2.7 3.5+2.5p 4.7 3.5 4.7+3.7:2 4.5+3.5 4.7+3.7h 2.5:2 3.5 4.7|2.7 2.5p 3.7 3.5p 4.7 3.5 4.4 4.5 4.7+3.5:4 3.5+2.5v:4", "펑크·컨트리", 0],
+["비밥 투파이브원", 5, "ma", 115, 1, "코드가 바뀌는 순간마다 코드 음에 도착해요. 반주를 깔고 치면 바로 이해돼요.", "3.4 3.7 2.7 1.5 1.7 1.5 1.4 2.7 2.5 3.7 3.4 4.6 2.6 2.5 3.7 3.4|3.6 2.5 1.4 1.5 1.4 2.5 3.6 3.4 4.7 4.6 4.7 3.4 3.6v:4", "재즈", 1],
+["감싸기 연속", 5, "ma", 110, 1, "코드 음 세 개를 위아래에서 계속 감싸요. 세 음 묶음이라 강세가 밀려요.", "3.4 4.6 4.7 3.7 3.5 3.6 2.7 2.4 2.5 1.7 1.4 1.5 2.7 2.4 2.5 3.6|3.7 3.5 3.6 2.7 2.4 2.5 3.7 3.5 3.6 3.4 4.6 4.7 4.7v:4", "재즈", 1],
+["퓨전 인터벌", 5, "do", 120, 1, "스케일을 순서대로 안 치고 계속 건너뛰어요. 손가락 굴리기가 필요해요.", "4.7 3.7 3.5 2.5 3.7 2.7 2.5 1.5 2.7 1.7 1.5 2.7 2.5 3.7 3.5 4.7|4.5 3.5 4.7 3.7 3.5 2.5 3.7 2.7 2.5 3.7 3.5 4.7 4.7v:4", "재즈", 0],
+["하모닉 마이너 세 음 폭포", 5, "hm", 170, "t", "세 음씩 내려오며 여섯 줄을 훑어요. 줄이 바뀌는 자리가 매번 달라요.", "1.10 1.8 1.7 1.8 1.7 2.10 1.7 2.10 2.9 2.10 2.9 2.6|2.9 2.6 3.9 2.6 3.9 3.7 3.9 3.7 3.5 3.7 3.5 4.9|3.5 4.9 4.7 4.9 4.7 4.6 4.7v:8", "속주", 0],
+["3도로 오르기", 5, "mi", 125, 1, "한 음 건너, 한 음 뒤로를 반복하며 올라가요. 피킹 방향이 계속 꼬이는 게 핵심이에요.", "6.5 6.8 6.7 5.5 6.8 5.7 5.5 5.8 5.7 4.5 5.8 4.7 4.5 4.9 4.7 3.5|4.9 3.7 3.5 3.9 3.7 2.6 3.9 2.8 2.6 2.10 2.8 1.7 1.8b:4", "속주", 0],
+["태핑과 펜타 섞기", 5, "mp", 150, "t", "태핑에서 피킹으로 바로 돌아와요. 오른손이 돌아오는 시간이 관건이에요.", "1.12t 1.5p 1.8h 1.12t 1.5p 1.8h 2.13t 2.5p 2.8h 2.13t 2.5p 2.8h|1.15t 1.5p 1.8h 1.12t 1.5p 2.8 2.5p 3.7 3.5p 4.7v:4", "속주", 0],
+["세 줄 스윕 코드 진행", 5, "mi", 110, 1, "Am, F, G, Em을 작은 스윕으로 이어요(A 키 기준). 모양을 미리 만들어두고 옮기세요.", "3.5 2.5 1.5 1.8h 1.5p 2.5 3.5 2.5 3.5 2.6 1.5 1.8h 1.5p 2.6 3.5 2.6|3.7 2.8 1.7 1.10h 1.7p 2.8 3.7 2.8 3.9 2.8 1.7 1.12h 1.7p 2.8 3.9 2.8|1.5v:16", "속주", 0],
+["두 줄 레가토 질주", 5, "mi", 130, 1, "줄마다 한 번만 피킹하고 나머지는 왼손으로 내요. 마지막 벤딩까지 힘을 남겨두세요.", "1.5 1.7h 1.8h 1.7p 1.5p 2.8 2.6p 2.5p 2.6h 2.8h 1.5 1.7h 1.8h 1.10s 1.8p 1.7p|2.10 2.8p 2.6p 3.9 3.7p 3.5p 3.7h 3.9h 2.6 2.8h 2.10h 1.7 1.8b:4", "속주", 0],
+["페달 톤 하강", 5, "hm", 120, 1, "위쪽 음은 그대로 두고 아래 멜로디만 내려와요. 줄을 넘나드는 얼터네이트 피킹 시험이에요.", "2.10 1.5 2.9 1.5 2.6 1.5 2.5 1.5 3.7 2.5 3.5 2.5 3.4 2.5 4.7 2.5|4.6 3.4 4.7 3.5 4.9 3.7 3.5 2.5 3.7 2.6 2.5 1.5 3.4:2 4.7v:2", "속주", 0]
+].map((x,i)=>({id:'l'+i,name:x[0],lv:x[1]===5?3:x[1]===4?4:x[1]-1,sc:x[2],old:x[3],bpm:x[1]>=4?x[3]:Math.min(200,Math.round(x[3]*(x[1]===1?1.25:x[1]===2?1.45:x[4]==='t'?1.9:1.5)/5)*5),dur:x[4]==='t'?4/3:x[4]==='s'?2/3:x[4],desc:x[5],src:x[6],tag:x[7]||['록','록','록','록','록','펑크·컨트리','블루스','블루스','록','블루스','펑크·컨트리','블루스','속주','속주','속주','속주','속주','속주'][i],cr:!!x[8]}));
 const SCALES={
 mp:['마이너 펜타토닉',[0,3,5,7,10],'록·블루스 솔로의 출발점. 다섯 음뿐이라 틀린 음이 잘 안 나요.',100],
 Mp:['메이저 펜타토닉',[0,2,4,7,9],'밝고 시원한 소리. 컨트리나 팝 솔로에 잘 맞아요.',100],
@@ -419,9 +475,12 @@ do:['도리안',[0,2,3,5,7,9,10],'마이너인데 6도가 밝아요. 펑크·퓨
 mx:['믹솔리디안',[0,2,4,5,7,9,10],'메이저인데 7도가 낮아요. 7 코드 위에서 써요.',90],
 hm:['하모닉 마이너',[0,2,3,5,7,8,11],'7도를 올린 단음계. 클래식하고 이국적인 느낌이에요.',80]};
 {
+for(const k in SCALES){SCALES[k][4]=SCALES[k][3];SCALES[k][5]=Math.round(SCALES[k][3]*1.8/5)*5;SCALES[k][3]=Math.round(SCALES[k][3]*1.1/5)*5}
 const $=i=>document.getElementById(i),K='guitar-learn-v1',OPEN=[0,64,59,55,50,45,40],NOTE=['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'],DEG=['R','♭2','2','♭3','3','4','♭5','5','♭6','6','♭7','7'];
-let db={st:{},days:[],today:null,lv:1,tag:'전체',key:9,guide:true,click:true,best:0,sp:{r:0,l:0,b:0,len:0}};
+let db={st:{},days:[],today:null,lv:1,back:false,call:false,bvol:.6,pat:2,tag:'전체',key:9,guide:true,click:true,best:0,sp:{r:0,l:0,b:0,len:0}};
 try{db={...db,...JSON.parse(localStorage.getItem(K)||'{}')}}catch{}
+if(!(db.v>=2)){const sb=(t,i)=>Math.round(t*[.6,.8,1][i]/5)*5;for(const id in db.st){const l=LICKS.find(x=>x.id===id),s=l?null:SCALES[id.slice(2).split(':')[0]],o=l?l.old:s?.[4],n=l?l.bpm:s?.[5];if(!o||!db.st[id])continue;const got=sb(o,db.st[id]-1);db.st[id]=[0,1,2].filter(i=>sb(n,i)<=got).length}db.v=2;db.today=null}
+if(db.v<3){const sb=(t,i)=>Math.round(t*[.6,.8,1][i]/5)*5;for(const id in db.st)if(id[0]==='s'&&db.st[id]){const s=SCALES[id.slice(2).split(':')[0]],got=sb(s[5],db.st[id]-1)/2;db.st[id]=[0,1,2].filter(i=>sb(s[3],i)<=got).length}db.v=3;db.today=null}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(db))}catch{}};
 const day=(o=0)=>{const d=new Date();d.setDate(d.getDate()-o);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 // 속주 훈련: r 오른손 측정, l 양손 측정, b 몰아치기
@@ -442,14 +501,16 @@ const run=(k,p,key)=>{
   let base=(key-OPEN[6]%12+12)%12+iv[p%L]-iv[p%L],out=[],i=p;
   for(let s=6;s>=1;s--)for(let j=0;j<per;j++,i++){const semi=iv[i%L]+12*Math.floor(i/L),f=OPEN[6]+base+semi-OPEN[s];out.push([s,f]);if(blue&&iv[i%L]===5)out.push([s,f+1])}
   const mn=Math.min(...out.map(x=>x[1]));const o=mn<0?12:mn>=12?-12:0;return out.map(([s,f])=>[s,f+o])};
-const scaleBars=(k,p,key)=>{const u=run(k,p,key),a=[...u,...u.slice(0,-1).reverse()].map(n=>({n:[n],d:2,tech:''}));const b=[];while(a.length)b.push(a.splice(0,8));const z=b.at(-1),s=z.reduce((t,e)=>t+e.d,0);z.at(-1).d+=16-s;return b};
+const seq=(u,m)=>m===3?u.slice(0,-2).flatMap((x,i)=>[x,u[i+2]]):m?u.slice(0,-(m+1)).flatMap((x,i)=>u.slice(i,i+m+2)):u;
+const scaleBars=(k,p,key,m=0)=>{const u=run(k,p,key),v=[...u].reverse(),a=(m?[...seq(u,m),...seq(v,m)]:[...u,...v.slice(1)]).map(n=>({n:[n],d:1,tech:''})),b=[];while(a.length)b.push(a.splice(0,16));const z=b.at(-1);z.at(-1).d+=16-z.length;return b};
 const midi=([s,f])=>OPEN[s]+f;
 
 // 그림
 const X=t=>t*20+30;
-const tabSvg=(bars)=>{let i=0;return bars.map(b=>{let t=0,o='';for(let s=1;s<=6;s++)o+=`<line x1="8" x2="352" y1="${s*17+8}" y2="${s*17+8}"/>`;
-  for(const e of b){const x=X(t),lab={h:'H',p:'P',s:'S',b:'↑',v:'~',t:'T'}[e.tech];o+=`<g class="n" data-i="${i++}">`+e.n.map(([s,f])=>`<rect x="${x-9}" y="${s*17}" width="18" height="16" rx="4"/><text x="${x}" y="${s*17+12.5}">${f}</text>`).join('')+'</g>'+(lab?`<text x="${x}" y="13">${lab}</text>`:'');t+=e.d}
-  return `<svg viewBox="0 0 360 120" role="img" aria-label="타브 악보">${o}<line x1="8" x2="8" y1="25" y2="110"/><line x1="352" x2="352" y1="25" y2="110"/></svg>`}).join('')};
+const tabSvg=(bars)=>{let i=0;const rows=bars.flatMap(b=>{let t=0;const ev=b.map(e=>{const o={e,t};t+=e.d;return o});return ev.some(x=>x.e.d<.99)?[0,8].map(s=>({s,k:40,last:s===8,ev:ev.filter(x=>x.t>=s-.01&&x.t<s+7.99)})):[{s:0,k:20,last:true,ev}]});
+  return rows.map(({s:st,k,ev,last})=>{let o='';for(let s=1;s<=6;s++)o+=`<line x1="8" x2="352" y1="${s*17+8}" y2="${s*17+8}"/>`;
+  for(const{e,t}of ev){const x=(t-st)*k+30,lab={h:'H',p:'P',s:'S',b:'↑',v:'~',t:'T'}[e.tech];o+=`<g class="n" data-i="${i++}">`+e.n.map(([s,f])=>`<rect x="${x-9}" y="${s*17}" width="18" height="16" rx="4"/><text x="${x}" y="${s*17+12.5}">${f}</text>`).join('')+'</g>'+(lab?`<text x="${x}" y="13">${lab}</text>`:'')}
+  return `<svg viewBox="0 0 360 120" role="img" aria-label="타브 악보">${o}${st?'':'<line x1="8" x2="8" y1="25" y2="110"/>'}${last?'<line x1="352" x2="352" y1="25" y2="110"/>':''}</svg>`}).join('')};
 const neckSvg=(notes,lo,hi,label,root,w=360)=>{
   const c=hi-lo+1,cw=(w-24)/c;let o='';for(let s=1;s<=6;s++)o+=`<line x1="12" x2="${w-12}" y1="${s*22}" y2="${s*22}"/>`;
   for(let f=0;f<=c;f++)o+=`<line x1="${12+f*cw}" x2="${12+f*cw}" y1="22" y2="132" ${lo+f===1?'style="stroke-width:5"':''}/>`;
@@ -467,13 +528,13 @@ const pick=()=>{if(db.today?.d===day())return db.today.ids;
   const un=a=>a.filter(i=>(db.st[i]||0)<3),l=LICKS.map(x=>x.id),fin=[...l,...allPos].filter(i=>db.st[i]===3),ids=[un(allPos)[0],...un(LICKS.filter(x=>x.lv>=db.lv).map(x=>x.id)).slice(0,2)];
   if(fin.length)ids.push(fin[new Date().getDate()%fin.length]);db.today={d:day(),ids:ids.filter(Boolean)};save();return db.today.ids};
 const home=()=>{
-  stop();cur=null;for(const i of['lesson','quiz','lbar'])$(i).hidden=true;$('lhome').hidden=false;
+  stop();cur=null;for(const i of['lesson','quiz','lbar','jam'])$(i).hidden=true;$('lhome').hidden=false;
   let n=0,o=db.days.includes(day())?0:1;while(db.days.includes(day(o+n)))n++;
   $('k1').textContent=n+'일';$('k2').textContent=LICKS.filter(l=>db.st[l.id]===3).length+'/'+LICKS.length;$('k3').textContent=allPos.filter(i=>db.st[i]===3).length+'/'+allPos.length;
   $('today').innerHTML=pick().map(item).join('');
-  const sp=db.sp;$('speed').innerHTML=['r','l','b'].map(x=>{const i=info('x-'+x);return `<button class="it" data-id="x-${x}"><span><b>${i.t}</b><small>${i.s}</small></span></button>`}).join('');
+  $('jams').innerHTML=PROG.map(P=>`<button class="it" data-id="j-${P.id}"><span><b>${P.name}</b><small>${P.bpm} BPM · ${SCALES[P.sc[0]][0]}</small></span></button>`).join('');const sp=db.sp;$('speed').innerHTML=['r','l','b'].map(x=>{const i=info('x-'+x);return `<button class="it" data-id="x-${x}"><span><b>${i.t}</b><small>${i.s}</small></span></button>`}).join('');
   $('spnote').textContent=!(sp.r&&sp.l)?'먼저 오른손과 양손 속도를 재서 어디가 막히는지 찾으세요.':sp.l<=sp.r-15?'오른손은 '+sp.r+'인데 양손은 '+sp.l+'에서 막혀요. 왼손과 양손 타이밍이 약한 쪽이에요.':'양손이 오른손 속도를 거의 따라가요. 오른손 피킹부터 끌어올리세요.';
-  $('lv').innerHTML=['입문','중급','고급'].map((t,i)=>`<button class="grow" data-lv="${i+1}" aria-pressed="${db.lv===i+1}">${t}</button>`).join('');
+  $('lv').innerHTML=['워밍업','입문','중급','고급','최상급'].map((t,i)=>`<button class="grow" style="padding:0" data-lv="${i}" aria-pressed="${db.lv===i}">${t}</button>`).join('');
   $('tags').innerHTML=['전체','속주','록','블루스','펑크·컨트리','재즈'].map(t=>`<button style="flex:none" data-tag="${t}" aria-pressed="${db.tag===t}">${t}</button>`).join('');
   $('licks').innerHTML=LICKS.filter(l=>l.lv===db.lv&&(db.tag==='전체'||l.tag===db.tag)).map(l=>item(l.id)).join('')||'<p class="note">이 단계에는 아직 없어요. 다른 단계를 골라보세요.</p>';
   $('scales').innerHTML=Object.keys(SCALES).map(k=>{const N=npos(k),ids=allPos.filter(i=>i.startsWith('s-'+k+':')),d=ids.filter(i=>db.st[i]===3).length,go=ids.find(i=>(db.st[i]||0)<3)||ids[0];return `<button class="it" data-id="${go}"><span><b>${SCALES[k][0]}</b><small>${SCALES[k][2]}</small></span><small>${d}/${N}</small></button>`}).join('');
@@ -483,19 +544,22 @@ $('lhome').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.data
 // 레슨
 let cur=null,bars=[],bpm=80,full=false;
 const target=()=>cur.l?cur.l.bpm:SCALES[cur.k][3],stageBpm=i=>Math.round(target()*[.6,.8,1][i]/5)*5;
-const openL=id=>{stop();if(id==='x-b'&&!db.sp.b){app.toast('양손 속도부터 재볼게요',()=>{});id='x-l'}cur=id[0]==='x'?{id,x:id[2],l:spd(id[2])}:id[0]==='l'?{id,l:LICKS.find(x=>x.id===id)}:{id,k:id.slice(2).split(':')[0],p:+id.split(':')[1]};full=false;bpm=cur.x?(cur.x==='b'?db.sp.b:70):stageBpm(Math.min(2,db.st[id]||0));$('lhome').hidden=$('quiz').hidden=true;$('lesson').hidden=$('lbar').hidden=false;render();scrollTo(0,0)};
+const openL=id=>{if(id[0]==='j'){openJ(id.slice(2));return}stop();$('jam').hidden=true;if(id==='x-b'&&!db.sp.b){app.toast('양손 속도부터 재볼게요',()=>{});id='x-l'}cur=id[0]==='x'?{id,x:id[2],l:spd(id[2])}:id[0]==='l'?{id,l:LICKS.find(x=>x.id===id)}:{id,k:id.slice(2).split(':')[0],p:+id.split(':')[1]};full=false;bpm=cur.x?(cur.x==='b'?db.sp.b:70):stageBpm(Math.min(2,db.st[id]||0));$('lhome').hidden=$('quiz').hidden=true;$('lesson').hidden=$('lbar').hidden=false;render();scrollTo(0,0)};
 const render=()=>{
   const key=cur.x?9:db.key,k=cur.l?cur.l.sc:cur.k,iv=SCALES[k][1];$('lt').textContent=info(cur.id).t;$('ld').textContent=cur.l?cur.l.desc:SCALES[k][2];
   $('key').innerHTML=NOTE.map((n,i)=>`<option value="${i}">${n}</option>`).join('');$('key').value=key;
   document.querySelectorAll('.ps').forEach(e=>e.hidden=!!cur.l);$('leg').hidden=!cur.l||!!cur.x;document.querySelectorAll('.ky').forEach(e=>e.hidden=!!cur.x);
-  if(!cur.l){$('posi').innerHTML=Array.from({length:npos(k)},(_,i)=>`<option value="${i}">${i+1}번</option>`).join('');$('posi').value=cur.p}
-  bars=cur.l?parse(cur.l,key):scaleBars(k,cur.p,key);$('tabs').innerHTML=tabSvg(bars);
+  if(!cur.l){$('posi').innerHTML=Array.from({length:npos(k)},(_,i)=>`<option value="${i}">${i+1}번</option>`).join('');$('posi').value=cur.p;$('pat').value=db.pat}
+  bars=cur.l?parse(cur.l,key):scaleBars(k,cur.p,key,db.pat);$('tabs').innerHTML=tabSvg(bars);
   let ns=[...new Map(bars.flat().flatMap(e=>e.n).map(n=>[n.join('.'),n])).values()],lo=Math.min(...ns.map(n=>n[1])),hi=Math.max(...ns.map(n=>n[1],lo+4));
   if(hi-lo<4)hi=lo+4;
   if(full&&!cur.l){ns=[];for(let s=1;s<=6;s++)for(let f=0;f<=15;f++)if(iv.includes((OPEN[s]+f-key+24)%12))ns.push([s,f]);lo=0;hi=15}
   const g=(s,f)=>(OPEN[s]+f-key+24)%12;$('neck').className=full&&!cur.l?'full':'';$('neck').innerHTML=neckSvg(ns,lo,hi,(s,f)=>cur.l?NOTE[(OPEN[s]+f)%12]:DEG[g(s,f)],(s,f)=>g(s,f)===0,full&&!cur.l?900:360);
   $('full').setAttribute('aria-pressed',full);ctl()};
 const ctl=()=>{
+  $('guide').hidden=$('done').hidden=!!cur.j;$('back2').setAttribute('aria-pressed',db.back);$('call').setAttribute('aria-pressed',db.call);document.querySelectorAll('.bk').forEach(e=>e.hidden=!!cur.x);
+  if(!on)$('turn').textContent='“릭 다음 내 차례”를 켜면 릭이 끝난 뒤 같은 길이만큼 비워줘요. 그동안 즉흥으로 받아치세요.';
+  if(cur.j){$('jbpm').textContent=bpm+' BPM';$('lplay').textContent=on?'정지':'반주 재생';$('lclick').setAttribute('aria-pressed',db.click);return}
   const m=cur.x==='r'||cur.x==='l';$('sh').textContent=m?'지금 속도':cur.x?'몰아치기 길이':'속도 단계';$('stage').hidden=m;$('t0').hidden=$('t1').hidden=m;$('done').textContent=m?'막혔어요':cur.x?'됐어요':'쳤어요';
   $('lnote').textContent=m?'70 BPM부터 시작해요. 박자를 놓치거나 소리가 뭉개지는 순간 아래 “막혔어요”를 누르세요.':cur.x?'3번 연속 깔끔하면 “됐어요”를 누르세요. 음 수가 늘고, 17음까지 되면 5 BPM 올라가요.':'이 단계 속도로 3번 연속 깔끔하게 치면 아래 “쳤어요”를 누르세요.';
   if(cur.x){$('ltempo').textContent=bpm+' BPM';$('stage').innerHTML=[5,9,17].map((t,i)=>`<button data-s="${i}" aria-pressed="${db.sp.len===i}">${t}음</button>`).join('');$('lplay').textContent=on?(m?bpm+' · 정지':'정지'):m?'재기 시작':'재생';$('guide').setAttribute('aria-pressed',db.guide);$('lclick').setAttribute('aria-pressed',db.click);return}
@@ -504,6 +568,7 @@ const ctl=()=>{
 $('stage').onclick=e=>{const s=e.target.dataset.s;if(s!==undefined&&cur.x){db.sp.len=+s;save();openL('x-b')}else if(s!==undefined){bpm=stageBpm(+s);ctl()}};
 $('t0').onclick=()=>{bpm=Math.max(30,bpm-5);if(cur.x){db.sp.b=bpm;save()}ctl()};$('t1').onclick=()=>{bpm=Math.min(240,bpm+5);if(cur.x){db.sp.b=bpm;save()}ctl()};
 $('key').onchange=e=>{db.key=+e.target.value;save();stop();render()};
+$('pat').onchange=e=>{db.pat=+e.target.value;save();stop();render()};
 $('posi').onchange=e=>openL('s-'+cur.k+':'+e.target.value);
 $('full').onclick=()=>{full=!full;render()};
 $('guide').onclick=()=>{db.guide=!db.guide;save();ctl()};$('lclick').onclick=()=>{db.click=!db.click;save();ctl()};
@@ -526,23 +591,89 @@ const pluckBuf=(ac,m)=>{if(cache[m])return cache[m];const sr=ac.sampleRate,f=440
   let mx=0;for(const v of d)mx=Math.max(mx,Math.abs(v));for(let i=0;i<len;i++)d[i]/=mx;return cache[m]=b};
 const pluck=(ac,e,t,len,prev)=>{
   voice.forEach(g=>{g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,.008)});voice=[];
-  e.n.forEach((n,ni)=>{const s=ac.createBufferSource(),g=ac.createGain(),m=midi(n);s.buffer=pluckBuf(ac,m);g.gain.setValueAtTime((/[hpt]/.test(e.tech)?.38:.6)/Math.sqrt(e.n.length),t);
+  e.n.forEach((n,ni)=>{const s=ac.createBufferSource(),g=ac.createGain(),m=midi(n);s.buffer=pluckBuf(ac,m);g.gain.setValueAtTime((/[hpt]/.test(e.tech)?.38:.6)*(bus?.78:1)/Math.sqrt(e.n.length),t);
     const r=s.playbackRate;r.setValueAtTime(1,t);
     if(e.tech==='b'&&e.bi?.[ni]){r.setValueAtTime(1,t+len*.12);r.exponentialRampToValueAtTime(2**(2/12),t+len*.45)}
     if(e.tech==='s'&&prev){r.setValueAtTime(2**((midi(prev.n[0])-m)/12),t);r.exponentialRampToValueAtTime(1,t+Math.min(.09,len*.4))}
     if(e.tech==='v'){const o=ac.createOscillator(),w=ac.createGain();o.frequency.value=5.5;w.gain.setValueAtTime(0,t+.15);w.gain.linearRampToValueAtTime(.012,t+.4);o.connect(w).connect(r);o.start(t);o.stop(t+len+.1)}
     s.connect(g).connect(ac.destination);s.start(t);s.stop(t+Math.min(len+.15,4));voice.push(g)})};
 const tock=(ac,t,one)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=one?1600:1000;g.gain.setValueAtTime(one?.3:.18,t);g.gain.exponentialRampToValueAtTime(.0001,t+.045);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.05)};
-const light=(i,e)=>{document.querySelectorAll('#tabs .on,#neck .on').forEach(x=>x.classList.remove('on'));if(!e)return;document.querySelector(`#tabs [data-i="${i}"]`)?.classList.add('on');e.n.forEach(n=>document.querySelector(`#neck [data-k="${n.join('.')}"]`)?.classList.add('on'))};
+let row=null;
+const light=(i,e)=>{document.querySelectorAll('#tabs .on,#neck .on').forEach(x=>x.classList.remove('on'));if(!e)return;const el=document.querySelector(`#tabs [data-i="${i}"]`),sv=el?.closest('svg');el?.classList.add('on');if(sv&&sv!==row&&$('tabs').children.length>3)sv.scrollIntoView({block:'center',behavior:'smooth'});row=sv;e.n.forEach(n=>document.querySelector(`#neck [data-k="${n.join('.')}"]`)?.classList.add('on'))};
+
+// 반주: 코드는 [으뜸음에서 반음 수, 종류], 마디마다 한두 개
+const Q={m:[0,3,7],M:[0,4,7],7:[0,4,7,10],m7:[0,3,7,10],j7:[0,4,7,11]},SUF={m:'m',M:'',7:'7',m7:'m7',j7:'maj7'};
+const c=(...a)=>a,I7=[0,'7'],IV7=[5,'7'],V7=[7,'7'];
+const PROG=[
+{id:'rock',name:'마이너 록',desc:'가장 무난한 진행이에요. 마이너 펜타 하나로 끝까지 칠 수 있어요.',bpm:110,st:'rock',sc:['mp','mi','bl'],ch:[c([0,'m']),c([8,'M']),c([10,'M']),c([0,'m'])]},
+{id:'hard',name:'하드록',desc:'빠르고 몰아치는 진행이에요. 속주 릭을 얹어보세요.',bpm:135,st:'hard',sc:['mp','mi','bl'],ch:[c([0,'m']),c([0,'m']),c([8,'M']),c([10,'M'])]},
+{id:'blues',name:'12마디 블루스',desc:'셔플 리듬의 기본 블루스예요. 코드가 바뀌어도 같은 스케일로 칠 수 있어요.',bpm:95,st:'shuffle',sc:['bl','mp','mx'],ch:[c(I7),c(I7),c(I7),c(I7),c(IV7),c(IV7),c(I7),c(I7),c(V7),c(IV7),c(I7),c(V7)]},
+{id:'slow',name:'슬로 마이너 블루스',desc:'느려서 음 하나하나가 다 들려요. 벤딩과 비브라토 연습에 좋아요.',bpm:60,st:'slow',sc:['mp','bl','mi'],ch:[c([0,'m7']),c([5,'m7']),c([0,'m7']),c([0,'m7']),c([5,'m7']),c([5,'m7']),c([0,'m7']),c([0,'m7']),c([8,'7']),c([7,'7']),c([0,'m7']),c([7,'7'])]},
+{id:'pop',name:'메이저 팝록',desc:'밝은 네 코드 진행이에요. 메이저 펜타로 노래하듯 쳐보세요.',bpm:105,st:'pop',sc:['Mp','ma'],ch:[c([0,'M']),c([7,'M']),c([9,'m']),c([5,'M'])]},
+{id:'mixo',name:'믹솔리디안 록',desc:'시원하게 달리는 70년대풍 진행이에요.',bpm:115,st:'rock',sc:['mx','Mp'],ch:[c([0,'M']),c([10,'M']),c([5,'M']),c([0,'M'])]},
+{id:'funk',name:'도리안 펑크',desc:'코드 두 개로 계속 도는 그루브예요. 음을 줄이고 리듬으로 놀아보세요.',bpm:100,st:'funk',sc:['do','mp'],ch:[c([0,'m7']),c([5,'7']),c([0,'m7']),c([5,'7'])]},
+{id:'neo',name:'네오클래시컬',desc:'V 코드에서 하모닉 마이너의 7도를 들려주는 게 핵심이에요.',bpm:130,st:'hard',sc:['hm','mi'],ch:[c([0,'m']),c([5,'m']),c([7,'M']),c([0,'m'])]},
+{id:'jazz',name:'재즈 투파이브원',desc:'코드가 반 마디마다 바뀌어요. 코드 구성음에 맞춰 도착하는 연습이에요.',bpm:120,st:'swing',sc:['ma'],ch:[c([2,'m7'],V7),c([0,'j7']),c([2,'m7'],V7),c([0,'j7'])]}];
+// 코드가 정해져 있는 릭은 릭에 맞춘 진행을 쓴다
+const i_=[0,'m'],V_=[7,'M'],OWN={'태핑 폭주':[c(i_,[8,'M']),c([5,'m'],V_),c(i_)],'대형 스트링 스키핑':[c(i_,[8,'M']),c([5,'m'],V_),c(i_)],'다섯 줄 스윕 전환':[c(i_),c(V_,i_)],'디미니시드 스윕 오르기':[c(V_),c(V_,i_)],'디미니시드 달리기':[c(V_),c(i_)],'네오클래시컬 종합':[c(i_),c(V_,i_)],'태핑으로 코드 바꾸기':[c(i_,[8,'M']),c([10,'M'],i_)],'줄 건너뛰는 아르페지오':[c(i_),c([8,'M'],i_)],'메이저 스윕':[c([0,'M'])],'세 줄 스윕 코드 진행':[c(i_,[8,'M']),c([10,'M'],[7,'m']),c(i_)],'블루스 턴어라운드':[c(I7),c(V7)]};
+const DR={rock:['x.....x.x.......','....x.......x...','x.x.x.x.x.x.x.x.'],hard:['x.x...x.x.x...x.','....x.......x...','x.x.x.x.x.x.x.x.'],shuffle:['x.......x.......','....x.......x...','x.x.x.x.x.x.x.x.'],slow:['x.......x.x.....','....x.......x...','x.x.x.x.x.x.x.x.'],pop:['x.......x.x.....','....x.......x...','x.x.x.x.x.x.x.x.'],funk:['x..x......x..x..','....x..o.o..x...','xxxxxxxxxxxxxxxx'],swing:['x.......x.......','....o.......o...','x...x.x.x...x.x.']};
+const CP={rock:[[0,7],[8,7]],hard:[[0,1.6],[2,1.2],[4,1.2],[6,1.6],[8,1.6],[10,1.2],[12,1.2],[14,1.6]],shuffle:[[4,1.5],[12,1.5]],slow:[[0,7],[8,7]],pop:[[0,4],[4,3],[8,4],[12,3]],funk:[[2,.8],[5,.8],[8,.8],[11,.8],[14,.8]],swing:[[0,3],[6,1.5],[8,3],[14,1.5]]};
+let bus=null,noise=null,lap=0,jp=null;
+const mkBus=ac=>{const g=ac.createGain(),k=ac.createDynamicsCompressor();g.gain.value=db.bvol*(cur.j?1:.6);g.connect(k).connect(ac.destination);if(!noise){noise=ac.createBuffer(1,ac.sampleRate*.4,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return g};
+const nz=(ac,t,type,f,v,len)=>{const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noise;b.type=type;b.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+len);s.connect(b).connect(g).connect(bus);s.start(t);s.stop(t+len+.02)};
+const osc=(ac,t,type,f0,f1,v,len)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+Math.min(.1,len));g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(bus);o.start(t);o.stop(t+len+.02)};
+const ks=(ac,t,m,v,len,cut)=>{const s=ac.createBufferSource(),g=ac.createGain(),b=ac.createBiquadFilter();s.buffer=pluckBuf(ac,m);b.type='lowpass';b.frequency.value=cut;g.gain.setValueAtTime(v,t);g.gain.setValueAtTime(v,t+len);g.gain.setTargetAtTime(0,t+len,.025);s.connect(b).connect(g).connect(bus);s.start(t);s.stop(t+len+.2)};
+const chAt=(P,bar,st)=>{const b=P.ch[bar%P.ch.length];return b[b.length>1&&st>=8?1:0]};
+const bassN=x=>33+((db.key-9+x+36)%12),voice4=ch=>{const r=48+((db.key+ch[0])%12);return Q[ch[1]].map(i=>{let m=r+i;return m>64?m-12:m}).sort((a,b)=>a-b)};
+const warm=(ac,P)=>P.ch.flat().forEach(ch=>{voice4(ch).forEach(m=>pluckBuf(ac,m));const b=bassN(ch[0]);[0,...Q[ch[1]],9,12].forEach(i=>pluckBuf(ac,b+i));[b,b+7,b+12].forEach(m=>pluckBuf(ac,m+12))});
+const hit=(ac,at,u,P,bar,st)=>{
+  const S=P.st,ch=chAt(P,bar,st),sw=/shuffle|slow|swing/.test(S)&&!P.straight,t=Math.max(at+(sw&&st%4===2?u*.667:0),ac.currentTime),D=DR[S],half=P.ch[bar%P.ch.length].length>1;
+  if(D[0][st]==='x'){osc(ac,t,'sine',150,46,S==='swing'?.4:.95,.22);osc(ac,t,'triangle',420,120,.25,.03)}
+  if(D[1][st]!=='.'){const v=D[1][st]==='o'?.12:.5;nz(ac,t,'highpass',1500,v,.15);osc(ac,t,'triangle',230,170,v*.7,.09)}
+  if(D[2][st]==='x')nz(ac,t,'highpass',7500,(st%4===0?.2:.12),S==='swing'?.16:.05);
+  const b=bassN(ch[0]),q=Q[ch[1]],bs=(i,l)=>{ks(ac,t,b+i,.75,l*u,900);ks(ac,t,b+i+12,.22,l*u,1600)};
+  if(S==='shuffle'||S==='swing'){if(st%4===0){const n=(st/4)%(half?2:4);let i=[0,q[1],q[2],S==='swing'?q[1]:9][n];if(S==='swing'&&!half&&n===3){const nx=bassN(chAt(P,bar+1,0)[0]);i=nx-1-b}if(half&&n===1)i=q[2];bs(i,3.6)}}
+  else if(S==='funk'){const i={0:0,3:0,6:12,8:0,10:10,13:7}[st];if(i!==undefined)bs(i,1.4)}
+  else if(S==='slow'){if(st===0||st===8)bs(st?q[2]:0,6.5);else if(st===6||st===14)bs(st===6?0:q[2],1.5)}
+  else if(st%2===0)bs(S==='pop'&&st===14?q[2]:0,1.7);
+  const cp=CP[S].find(x=>x[0]===st);
+  if(cp){if(S==='hard')[0,7,12].forEach(i=>ks(ac,t,b+12+i,.3,cp[1]*u,1700));else voice4(ch).forEach((m,i)=>ks(ac,t+i*(S==='funk'?.003:.012),m,S==='funk'?.26:.3,cp[1]*u,S==='funk'?3500:2400))}
+};
+const pfor=l=>{const own=OWN[l.name],hits=PROG.filter(P=>P.sc.includes(l.sc));let P=jp&&jp.sc.includes(l.sc)&&!own?jp:l.tag==='재즈'&&l.sc==='ma'?PROG[8]:l.tag==='블루스'&&l.sc!=='Mp'?PROG[2]:hits[0]||PROG[0];if(l.sc==='hm')P=PROG[7];return{...P,ch:own||P.ch,straight:true}};
+const band=()=>cur.j?cur.j:cur.l&&!cur.x&&db.back?pfor(cur.l):!cur.l&&db.back?PROG.find(P=>P.sc.includes(cur.k))||PROG[0]:null;
+// 반주 화면
+let jpos=0,jsc='';
+const cname=ch=>NOTE[(db.key+ch[0])%12]+SUF[ch[1]];
+const openJ=id=>{stop();jp=PROG.find(P=>P.id===id);cur={id:'j-'+id,j:jp};bpm=jp.bpm;jsc=jp.sc[0];jpos=0;for(const i of['lhome','quiz','lesson'])$(i).hidden=true;$('jam').hidden=$('lbar').hidden=false;jren();scrollTo(0,0)};
+const jren=()=>{bars=jp.ch.map(()=>[]);$('jt').textContent=jp.name;$('jd').textContent=jp.desc;
+  $('jkey').innerHTML=NOTE.map((n,i)=>`<option value="${i}">${n}</option>`).join('');$('jkey').value=db.key;
+  $('chords').innerHTML=jp.ch.map(b=>'<div>'+b.map(x=>`<span>${cname(x)}</span>`).join('')+'</div>').join('');
+  $('jsc').innerHTML=jp.sc.map(k=>`<option value="${k}">${SCALES[k][0]}</option>`).join('');$('jsc').value=jsc;
+  $('jpos').innerHTML=Array.from({length:npos(jsc)},(_,i)=>`<option value="${i}">${i+1}번 포지션</option>`).join('');$('jpos').value=jpos;
+  const ns=run(jsc,jpos,db.key),fr=ns.map(n=>n[1]),g=(s,f)=>(OPEN[s]+f-db.key+24)%12;$('jneck').innerHTML=neckSvg(ns,Math.min(...fr),Math.max(...fr),(s,f)=>DEG[g(s,f)],(s,f)=>g(s,f)===0);
+  $('bvol').value=db.bvol;$('jlv').innerHTML=['워밍업','입문','중급','고급','최상급'].map((t,i)=>`<button class="grow" style="padding:0" data-lv="${i}" aria-pressed="${db.lv===i}">${t}</button>`).join('');
+  $('jlicks').innerHTML=LICKS.filter(l=>l.lv===db.lv&&jp.sc.includes(l.sc)&&!OWN[l.name]).map(l=>item(l.id)).join('')||'<p class="note">이 단계에는 맞는 릭이 없어요. 다른 단계를 골라보세요.</p>';mark(0,0);ctl()};
+const mark=(bar,st)=>{const b=bar%jp.ch.length,hf=jp.ch[b].length>1&&st>=8?1:0,ch=jp.ch[b][hf],q=Q[ch[1]].map(i=>(db.key+ch[0]+i)%12);
+  document.querySelectorAll('#chords span.on').forEach(x=>x.classList.remove('on'));$('chords').children[b]?.children[hf]?.classList.add('on');
+  document.querySelectorAll('#jneck .d').forEach(d=>{const[s,f]=d.dataset.k.split('.').map(Number);d.classList.toggle('ct',q.includes((OPEN[s]+f)%12))})};
+$('jkey').onchange=e=>{db.key=+e.target.value;save();stop();jren()};
+$('jsc').onchange=e=>{jsc=e.target.value;jpos=0;jren()};$('jpos').onchange=e=>{jpos=+e.target.value;jren()};
+$('j0').onclick=()=>{bpm=Math.max(40,bpm-5);ctl()};$('j1').onclick=()=>{bpm=Math.min(240,bpm+5);ctl()};
+$('bvol').oninput=e=>{db.bvol=+e.target.value;if(bus)bus.gain.value=db.bvol;save()};
+$('jlv').onclick=e=>{const v=e.target.dataset.lv;if(v){db.lv=+v;save();jren()}};
+$('jlicks').onclick=e=>{const b=e.target.closest('[data-id]');if(b){const v=bpm;db.back=true;save();openL(b.dataset.id)}};
+$('back2').onclick=()=>{db.back=!db.back;save();const o=on;stop();if(o)start();ctl()};
+$('call').onclick=()=>{db.call=!db.call;save();const o=on;stop();if(o)start();ctl()};
+
 const start=()=>{
   if(cur.x==='r'||cur.x==='l')bpm=70;
-  const ac=app.audio(),token=++run_,notes=bars.flat(),total=bars.length*16;on=true;ev=[];let t=0;notes.forEach((e,i)=>{ev.push({t,e,i});t+=e.d});for(let b=0;b<total;b+=4)ev.push({t:b,c:b%16===0});ev.sort((a,b)=>a.t-b.t);
+  const ac=app.audio(),token=++run_,notes=bars.flat(),P=band(),call=db.call&&!cur.x&&!cur.j,len=bars.length*16,total=len*(call?2:1);if(P){warm(ac,P);bus=mkBus(ac)}lap=0;on=true;ev=[];let t=0;notes.forEach((e,i)=>{ev.push({t,e,i});t+=e.d});for(let b=0;b<total;b+=4)ev.push({t:b,c:b%16===0});if(P)for(let b=0;b<total;b++)ev.push({t:b,s:1});if(call){ev.push({t:0,w:'릭'},{t:len,w:'내 차례! 즉흥으로 받아치세요'})}ev.sort((a,b)=>a.t-b.t);
   notes.forEach(e=>e.n.forEach(n=>pluckBuf(ac,midi(n))));
   const u=()=>15/bpm;let at=ac.currentTime+.1,last=0;for(let i=0;i<4;i++)tock(ac,at+i*4*u(),i===0);at+=16*u();ix=0;
   timer=setInterval(()=>{while(at<ac.currentTime+.12){const x=ev[ix];
-      if(x.e){if(db.guide)pluck(ac,x.e,Math.max(at,ac.currentTime),x.e.d*u(),notes[x.i-1]);setTimeout(()=>{if(run_===token)light(x.i,x.e)},Math.max(0,(at-ac.currentTime)*1000))}else if(db.click)tock(ac,Math.max(at,ac.currentTime),x.c);
-      ix++;if(ix===ev.length){at+=(total-x.t)*u();ix=0;if((cur.x==='r'||cur.x==='l')&&bpm<240){bpm+=5;ctl()}}else at+=(ev[ix].t-x.t)*u()}},25);ctl()};
-const stop=()=>{run_++;clearInterval(timer);on=false;voice.forEach(g=>g.gain.setTargetAtTime(0,0,.02));voice=[];light();if(cur)ctl()};
+      if(x.e){if(db.guide)pluck(ac,x.e,Math.max(at,ac.currentTime),x.e.d*u(),notes[x.i-1]);setTimeout(()=>{if(run_===token)light(x.i,x.e)},Math.max(0,(at-ac.currentTime)*1000))}else if(x.s){const bar=lap*(total/16)+Math.floor(x.t/16),st=x.t%16;hit(ac,at,u(),P,bar,st);if(cur.j&&st%8===0)setTimeout(()=>{if(run_===token)mark(bar,st)},Math.max(0,(at-ac.currentTime)*1000))}else if(x.w){setTimeout(()=>{if(run_===token){$('turn').textContent=x.w;$('lplay').textContent=x.t?'내 차례!':'정지';if(x.t)light()}},Math.max(0,(at-ac.currentTime)*1000))}else if(db.click)tock(ac,Math.max(at,ac.currentTime),x.c);
+      ix++;if(ix===ev.length){at+=(total-x.t)*u();ix=0;lap++;if((cur.x==='r'||cur.x==='l')&&bpm<240){bpm+=5;ctl()}}else at+=(ev[ix].t-x.t)*u()}},25);ctl()};
+const stop=()=>{run_++;if(bus){const b=bus;b.gain.setTargetAtTime(0,b.context.currentTime,.02);setTimeout(()=>b.disconnect(),300);bus=null}clearInterval(timer);on=false;voice.forEach(g=>g.gain.setTargetAtTime(0,0,.02));voice=[];light();if(cur)ctl()};
 $('lplay').onclick=()=>on?stop():start();
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&on)stop()});
 
@@ -557,7 +688,7 @@ $('opts').onclick=e=>{const a=e.target.dataset.a;if(a===undefined||lock)return;l
 
 const mode=l=>{document.body.classList.toggle('learn',l);$('tsong').setAttribute('aria-pressed',!l);$('tlearn').setAttribute('aria-pressed',l);if(l){app.leave();home()}else{stop();cur=null;app.ui()}scrollTo(0,0)};
 $('tsong').onclick=()=>mode(false);$('tlearn').onclick=()=>mode(true);
-window.learnTest={parse,run,scaleBars,midi,npos};
+window.learnTest={PROG,OWN,pfor,Q,parse,run,scaleBars,midi,npos};
 }
 </script>
 
